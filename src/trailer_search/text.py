@@ -16,14 +16,19 @@ _SEASON_RE = re.compile(
 _SERIES_RE = re.compile(rf"{_SEASON_RE.pattern}|\bсериал|\bseries\b")
 
 
+def title_years(title: str) -> set[int]:
+    """The standalone four-digit years a video title names."""
+    return {int(m) for m in re.findall(rf"\b({YEAR_PATTERN})\b", title)}
+
+
 def title_year_matches(title: str, film_year: int, *, at_least: bool = False) -> bool:
     """Return False if the video title names years but neither film_year nor the year
     after it (the release year of a film profiled by production year), or, with
     `at_least`, a year earlier than film_year."""
-    title_years = {int(m) for m in re.findall(rf"\b({YEAR_PATTERN})\b", title)}
+    years = title_years(title)
     if at_least:
-        return all(y >= film_year for y in title_years)
-    return not title_years or bool(title_years & {film_year, film_year + 1})
+        return all(y >= film_year for y in years)
+    return not years or bool(years & {film_year, film_year + 1})
 
 
 def title_season(title: str) -> int | None:

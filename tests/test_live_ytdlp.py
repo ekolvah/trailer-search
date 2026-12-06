@@ -3,18 +3,17 @@
 from __future__ import annotations
 
 import logging
-import re
 import time
 
 import pytest
 
 from trailer_search import FilmProfile, find_trailer
 from trailer_search.text import (
-    YEAR_PATTERN,
     has_cyrillic,
     normalize_title,
     title_is_series,
     title_season,
+    title_years,
 )
 from trailer_search.ytdlp import YtDlpRetriever
 
@@ -80,6 +79,4 @@ def test_never_give_up_film() -> None:
     if pick.title is not None:
         title = normalize_title(pick.title)
         words = ("трейлер", "trailer", "дубляж", "тизер", "teaser")
-        assert any(w in title for w in words) or re.search(
-            rf"b{YEAR_PATTERN}b", pick.title
-        ), pick
+        assert any(w in title for w in words) or title_years(pick.title), pick

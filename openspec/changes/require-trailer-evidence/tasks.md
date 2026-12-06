@@ -10,10 +10,10 @@
 
 ## 2. Trailer evidence in relevance
 
-- [ ] 2.1 Design 2: add `title_years` to `text.py` with a unit test in `tests/test_text.py`, and make `title_year_matches` use it. Verify: `python -m pytest tests/test_text.py -q`
-- [ ] 2.2 Design 1–2: in `_relevant` reject a matched candidate whose normalized title (`" ".join(cand_tokens)`) contains no `_TRAILER_WORDS`/`_TEASER_WORDS` word as a substring and whose title has no `title_years`; leave `_trailer_signal` unchanged; update the class docstring's relevance item. Verify: `python -m pytest tests/test_strategy.py -q`
-- [ ] 2.3 Verify live: `python -m pytest -m live tests/test_live_ytdlp.py::test_never_give_up_film -q -s`
-- [ ] 2.4 Commit the group with its ticks
+- [x] 2.1 Design 2: add `title_years` to `text.py` with a unit test in `tests/test_text.py`, and make `title_year_matches` use it. Verify: `python -m pytest tests/test_text.py -q`
+- [x] 2.2 Design 1–2: in `_relevant` reject a matched candidate whose normalized title (`" ".join(cand_tokens)`) contains no `_TRAILER_WORDS`/`_TEASER_WORDS` word as a substring and whose title has no `title_years`; leave `_trailer_signal` unchanged; update the class docstring's relevance item. Verify: `python -m pytest tests/test_strategy.py -q`
+- [x] 2.3 Verify live: `python -m pytest -m live tests/test_live_ytdlp.py::test_never_give_up_film -q -s`
+- [x] 2.4 Commit the group with its ticks
 
 ## 3. Verify
 
