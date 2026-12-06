@@ -129,6 +129,7 @@ class HeuristicStrategy:
     _MAX_CAST = 2
     _TRAILER_WORDS = ("трейлер", "trailer", "дубляж")
     _TEASER_WORDS = ("тизер", "teaser")
+    _EVIDENCE_WORDS = _TRAILER_WORDS + _TEASER_WORDS
 
     def pick(
         self, film_profile: FilmProfile, candidates: list[Candidate]
@@ -206,9 +207,9 @@ class HeuristicStrategy:
         if reject_series and title_is_series(candidate.title):
             return False
         normalized = " ".join(cand_tokens)
-        if not any(
-            w in normalized for w in self._TRAILER_WORDS + self._TEASER_WORDS
-        ) and not title_years(candidate.title):
+        if not any(w in normalized for w in self._EVIDENCE_WORDS) and not title_years(
+            candidate.title
+        ):
             return False
         return not profile.year or title_year_matches(
             candidate.title, profile.year, at_least=profile.season is not None

@@ -8,6 +8,7 @@ import time
 import pytest
 
 from trailer_search import FilmProfile, find_trailer
+from trailer_search.strategy import HeuristicStrategy
 from trailer_search.text import (
     has_cyrillic,
     normalize_title,
@@ -78,5 +79,5 @@ def test_never_give_up_film() -> None:
     assert pick.video_id != "SVw0YMdQ7es", pick
     if pick.title is not None:
         title = normalize_title(pick.title)
-        words = ("трейлер", "trailer", "дубляж", "тизер", "teaser")
+        words = HeuristicStrategy._EVIDENCE_WORDS  # pylint: disable=protected-access
         assert any(w in title for w in words) or title_years(pick.title), pick
