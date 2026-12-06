@@ -1,0 +1,41 @@
+{
+  "verdict": "approve",
+  "round": 2,
+  "reviewer": "architect-reviewer",
+  "reasoning": "All three round-1 findings are fixed. The evidence check now lives only in `_relevant`, uses the same substring matching as `_trailer_signal`, and leaves ranking untouched. Every clause of the added spec sentence is asserted by a test.",
+  "classes": {
+    "simpler": {
+      "evidence": "design.md Decision 1 rejects a ranking key above `is_ru`, because a pool of one short would still be picked at 0.9. Decision 3 rejects hashtags and duration, because duration does not separate the short from the trailer (151 s vs 144 s, proposal.md Standard approach). The round-1 finding is fixed: `_trailer_words` is gone, and Decision 2, task 2.2 and proposal.md Impact all say `_trailer_signal` and ranking stay as they are. The remaining additions are the check in `_relevant` and `title_years`. `title_years` is justified because it shares the year regex used at text.py:23.",
+      "result": "ok"
+    },
+    "map": {
+      "evidence": "The spec delta has 14 scenarios and the tasks.md map has 14 rows, one per scenario. The 9 carried-over scenarios map to existing tests (test_strategy.py:29, :37, :45, :51, :61, :67, :260, :266 and test_text.py:40). The 5 new scenarios map to tests added in tasks 1.1-1.2, including the new `A teaser word is trailer evidence` → `test_teaser_word_is_trailer_evidence`.",
+      "result": "ok"
+    },
+    "red": {
+      "evidence": "Task 1.3 runs `check_red` on the two tests that fail on main: with the phrase short alone, and with the three-candidate pool, main picks `SVw0YMdQ7es`. It names `test_named_year_is_trailer_evidence` and `test_teaser_word_is_trailer_evidence` as guards that already pass on main. That holds: on main, `Serangan Balik | Teaser` matches the title, names no year, and is picked. The live test is added in group 1 and run at task 2.3, because pyproject.toml:27 deselects `live`.",
+      "result": "ok"
+    },
+    "platform": {
+      "evidence": "The design rests on these platform facts. (1) The yt-dlp pool and titles come from the live reproduction of 2026-12-06 (proposal.md table, main 33e63a5). (2) YouTube `search.list` offers only `videoDuration` buckets; proposal.md links the reference page. (3) The 151 s vs 144 s durations were observed in that reproduction. (4) The TMDB `type` field is taken from its linked reference page. All four are observed or referenced, none only asserted.",
+      "result": "ok"
+    },
+    "replaced": {
+      "evidence": "No guard is dropped: the title, series and year checks in `_relevant` (strategy.py:200-207) stay, and the new condition is added after them. design.md Risks lists the candidates that will now be dropped: clips and featurettes without a trailer word or year, foreign-language trailer words without a year, and profiles without a year. The round-1 finding is fixed: `_trailer_signal`'s input is no longer replaced. Decision 2 and task 2.2 fix the matching as substring containment in `\" \".join(cand_tokens)`, the same as `_trailer_signal`, so inflected forms such as `трейлера` still count as evidence. Decision 2 also records that the golden-set simulation used this reading.",
+      "result": "ok"
+    },
+    "catcher": {
+      "evidence": "If any of the 33 golden-set cases moves, tests/test_eval_baseline.py fails. It runs in the non-live `pytest` pre-commit hook (task 3.3), so it catches the claim in design.md Risks. The issue-19 unit tests from task 1.1 run in the same suite. The live check `test_never_give_up_film` is outside CI (pyproject.toml:27) and runs at the named delivery step, task 2.3.",
+      "result": "ok"
+    },
+    "length": {
+      "evidence": "The added spec sentence (spec.md:10-11) is 21 words. Its clauses and the tests that assert them: absence of evidence → None (`test_phrase_without_trailer_evidence_not_relevant`); `trailer`, case-insensitive (`Trailer Resmi`, `test_trailer_evidence_beats_cyrillic_phrase`); `teaser` (`test_teaser_word_is_trailer_evidence`); a year (`(2026)`, `test_named_year_is_trailer_evidence`); `трейлер` as the only evidence (existing test_sequel_number_skipped). That is about 17 of 21 words asserted. The unasserted words are `дубляж` and `тизер`, which are entries in the same constant lists as words the tests do assert. That is acceptable.",
+      "result": "ok"
+    },
+    "bespoke": {
+      "evidence": "The `## Standard approach` section names TMDB `/movie/{id}/videos` `type` as the standard way to tell trailers from other videos. It explains that YouTube search has no such field, so a trailer word in the title is the closest signal available, and it rules out the duration filter with an observed measurement. The design follows the standard as far as this retriever allows. The plan adds no script or check, only tests and one pure helper (`title_years`).",
+      "result": "ok"
+    }
+  },
+  "scenario_coverage": []
+}
