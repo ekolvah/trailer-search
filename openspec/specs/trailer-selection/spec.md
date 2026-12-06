@@ -26,6 +26,8 @@ standalone sequel number that is not a year, and, when its title names a year, o
 film's year or the year after it.
 When the profile gives a season, the year condition SHALL instead be that the title names no year earlier than the
 film's year.
+A candidate's title SHALL also contain, case-insensitively, a trailer word (`трейлер`, `trailer`, `дубляж`),
+a teaser word (`тизер`, `teaser`) or a year.
 
 #### Scenario: No relevant candidate
 - **WHEN** no candidate title contains either film title
@@ -62,6 +64,26 @@ film's year.
 #### Scenario: Season keeps rejecting an earlier year
 - **WHEN** the profile is `Джентльмены` / `The Gentlemen` / 2024 with season 2 and the only candidate is `The Gentlemen 2019 Official Trailer`
 - **THEN** the pick has `video_id` None
+
+#### Scenario: Title phrase without trailer evidence is not relevant
+- **WHEN** the profile is the film `Никогда не сдавайся` / `Serangan Balik` / 2026 and the only candidate is `НИКОГДА НЕ СДАВАЙСЯ! #мотивация #верьвсебя #того #фильм`
+- **THEN** the pick has `video_id` None
+
+#### Scenario: Trailer evidence beats a Cyrillic phrase match
+- **WHEN** the profile is the film `Никогда не сдавайся` / `Serangan Balik` / 2026 and the pool is `НИКОГДА НЕ СДАВАЙСЯ! #мотивация #верьвсебя #того #фильм`, then `Serangan Balik | Trailer Resmi | Netflix`, then `Bande-annonce Serangan Balik (Never Surrender) (2026) VOSTFR`
+- **THEN** `Serangan Balik | Trailer Resmi | Netflix` is picked with confidence 0.9
+
+#### Scenario: A named year is trailer evidence
+- **WHEN** the profile is the film `Никогда не сдавайся` / `Serangan Balik` / 2026 and the only candidate is `Bande-annonce Serangan Balik (Never Surrender) (2026) VOSTFR`
+- **THEN** that candidate is picked
+
+#### Scenario: A teaser word is trailer evidence
+- **WHEN** the profile is the film `Никогда не сдавайся` / `Serangan Balik` / 2026 and the only candidate is `Serangan Balik | Teaser`
+- **THEN** that candidate is picked
+
+#### Scenario: Live film trailer for Никогда не сдавайся
+- **WHEN** `find_trailer` runs with the yt-dlp retriever against live YouTube for the film `Никогда не сдавайся` / `Serangan Balik` / 2026
+- **THEN** the pick is not `SVw0YMdQ7es`, and a picked title contains a trailer or teaser word or names a year
 
 ### Requirement: Candidate ranking
 Relevant candidates SHALL be ranked by Cyrillic title first, then, for a series, by a series marker in the title
