@@ -4,9 +4,9 @@
 
 ## 1. RED
 
-- [ ] 1.1 Add to `tests/test_strategy.py`: `test_phrase_without_trailer_evidence_not_relevant`, `test_trailer_evidence_beats_cyrillic_phrase`, `test_named_year_is_trailer_evidence`, `test_teaser_word_is_trailer_evidence` with the titles of the delta scenarios
-- [ ] 1.2 Add `test_never_give_up_film` (`@pytest.mark.live`) to `tests/test_live_ytdlp.py`
-- [ ] 1.3 Run `agent-process check_red tests/test_strategy.py::test_phrase_without_trailer_evidence_not_relevant tests/test_strategy.py::test_trailer_evidence_beats_cyrillic_phrase` and commit RED with these ticks (`test_named_year_is_trailer_evidence` and `test_teaser_word_is_trailer_evidence` already pass: they guard the year and teaser branches)
+- [x] 1.1 Add to `tests/test_strategy.py`: `test_phrase_without_trailer_evidence_not_relevant`, `test_trailer_evidence_beats_cyrillic_phrase`, `test_named_year_is_trailer_evidence`, `test_teaser_word_is_trailer_evidence` with the titles of the delta scenarios
+- [x] 1.2 Add `test_never_give_up_film` (`@pytest.mark.live`) to `tests/test_live_ytdlp.py`
+- [x] 1.3 Run `agent-process check_red tests/test_strategy.py::test_phrase_without_trailer_evidence_not_relevant tests/test_strategy.py::test_trailer_evidence_beats_cyrillic_phrase` and commit RED with these ticks (`test_named_year_is_trailer_evidence` and `test_teaser_word_is_trailer_evidence` already pass: they guard the year and teaser branches)
 
 ## 2. Trailer evidence in relevance
 

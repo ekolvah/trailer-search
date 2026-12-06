@@ -449,3 +449,44 @@ def test_season_profile_counts_as_series() -> None:
     ]
     pick = _pick(_gentlemen(1), cands)
     assert (pick.video_id, pick.confidence) == ("s1", 0.9)
+
+
+# ── trailer evidence (issue #19) ──────────────────────────────────────────────
+
+_NEVER_GIVE_UP_SHORT = "НИКОГДА НЕ СДАВАЙСЯ! #мотивация #верьвсебя #того #фильм"
+_SERANGAN_TRAILER = "Serangan Balik | Trailer Resmi | Netflix"
+_SERANGAN_YEAR = "Bande-annonce Serangan Balik (Never Surrender) (2026) VOSTFR"
+
+
+def _never_give_up() -> FilmProfile:
+    return FilmProfile(
+        ru_title="Никогда не сдавайся",
+        original_title="Serangan Balik",
+        year=2026,
+        series=False,
+    )
+
+
+def test_phrase_without_trailer_evidence_not_relevant() -> None:
+    cands = [Candidate(video_id="SVw0YMdQ7es", title=_NEVER_GIVE_UP_SHORT)]
+    assert _pick(_never_give_up(), cands).video_id is None
+
+
+def test_trailer_evidence_beats_cyrillic_phrase() -> None:
+    cands = [
+        Candidate(video_id="SVw0YMdQ7es", title=_NEVER_GIVE_UP_SHORT),
+        Candidate(video_id="netflix", title=_SERANGAN_TRAILER),
+        Candidate(video_id="fr", title=_SERANGAN_YEAR),
+    ]
+    pick = _pick(_never_give_up(), cands)
+    assert (pick.video_id, pick.confidence) == ("netflix", 0.9)
+
+
+def test_named_year_is_trailer_evidence() -> None:
+    cands = [Candidate(video_id="fr", title=_SERANGAN_YEAR)]
+    assert _pick(_never_give_up(), cands).video_id == "fr"
+
+
+def test_teaser_word_is_trailer_evidence() -> None:
+    cands = [Candidate(video_id="teaser", title="Serangan Balik | Teaser")]
+    assert _pick(_never_give_up(), cands).video_id == "teaser"
