@@ -8,7 +8,14 @@ import time
 import pytest
 
 from trailer_search import FilmProfile, find_trailer
-from trailer_search.text import has_cyrillic, title_is_series, title_season
+from trailer_search.strategy import HeuristicStrategy
+from trailer_search.text import (
+    has_cyrillic,
+    normalize_title,
+    title_is_series,
+    title_season,
+    title_years,
+)
 from trailer_search.ytdlp import YtDlpRetriever
 
 
@@ -60,3 +67,17 @@ def test_heartland_film() -> None:
     print(f"pick={pick}")
     assert pick.title is not None and has_cyrillic(pick.title), pick
     assert not title_is_series(pick.title), pick
+
+
+@pytest.mark.live
+def test_never_give_up_film() -> None:
+    pick = find_trailer(
+        FilmProfile("Никогда не сдавайся", "Serangan Balik", 2026, series=False),
+        YtDlpRetriever(socket_timeout=4),
+    )
+    print(f"pick={pick}")
+    assert pick.video_id != "SVw0YMdQ7es", pick
+    if pick.title is not None:
+        title = normalize_title(pick.title)
+        words = HeuristicStrategy._EVIDENCE_WORDS  # pylint: disable=protected-access
+        assert any(w in title for w in words) or title_years(pick.title), pick

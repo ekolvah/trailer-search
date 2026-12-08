@@ -15,6 +15,7 @@ from trailer_search.text import (
     title_is_series,
     title_season,
     title_year_matches,
+    title_years,
 )
 
 logger = logging.getLogger(__name__)
@@ -115,8 +116,9 @@ class HeuristicStrategy:
     1. **relevance**: the candidate title contains `ru_title` or `original_title`
        (or `original_title` without its parenthesized edition suffix) tokens in order,
        allowing one numeric sequel token, and its year matches a truthy profile year
-       (with a season: names no year earlier than the profile year); a film rejects
-       a series-marked title unless its own title is marked.
+       (with a season: names no year earlier than the profile year), and it carries
+       trailer evidence: a trailer or teaser word, or a year; a film rejects a
+       series-marked title unless its own title is marked.
     2. **ranking** by `(season_hit, is_ru, series_hit, cast_hits, trailer_signal)`, descending
        and stable; a pick that misses the requested season gets a `season N fallback`
        reason suffix and a WARNING.
@@ -127,6 +129,7 @@ class HeuristicStrategy:
     _MAX_CAST = 2
     _TRAILER_WORDS = ("трейлер", "trailer", "дубляж")
     _TEASER_WORDS = ("тизер", "teaser")
+    _EVIDENCE_WORDS = _TRAILER_WORDS + _TEASER_WORDS
 
     def pick(
         self, film_profile: FilmProfile, candidates: list[Candidate]
@@ -195,12 +198,18 @@ class HeuristicStrategy:
         reject_series: bool,
         candidate: Candidate,
     ) -> bool:
-        """Title-and-year match against the `_film_titles` variants; with
-        `reject_series`, a series-marked title is not relevant."""
+        """Title-and-year match against the `_film_titles` variants, with trailer
+        evidence (a trailer or teaser word, or a year); with `reject_series`, a
+        series-marked title is not relevant."""
         cand_tokens = normalize_title(candidate.title).split()
         if not any(_title_tokens_in(t, cand_tokens) for t in film_titles):
             return False
         if reject_series and title_is_series(candidate.title):
+            return False
+        normalized = " ".join(cand_tokens)
+        if not any(w in normalized for w in self._EVIDENCE_WORDS) and not title_years(
+            candidate.title
+        ):
             return False
         return not profile.year or title_year_matches(
             candidate.title, profile.year, at_least=profile.season is not None

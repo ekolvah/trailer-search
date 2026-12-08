@@ -2,7 +2,12 @@
 
 from __future__ import annotations
 
-from trailer_search.text import has_cyrillic, normalize_title, title_year_matches
+from trailer_search.text import (
+    has_cyrillic,
+    normalize_title,
+    title_year_matches,
+    title_years,
+)
 
 
 def test_normalize_strips_punctuation_and_lowercases() -> None:
@@ -39,3 +44,7 @@ def test_title_with_year_before_does_not_match() -> None:
 
 def test_title_with_film_year_and_other_year_matches() -> None:
     assert title_year_matches("Dune 2021 vs 1984", 2021)
+
+
+def test_title_years_names_standalone_years() -> None:
+    assert title_years("Dune 2021 vs 1984 (4K) 20210") == {2021, 1984}
