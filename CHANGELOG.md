@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/ekolvah/trailer-search/compare/v0.3.0...v0.3.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* require-trailer-evidence ([#25](https://github.com/ekolvah/trailer-search/issues/25)) ([633d6d6](https://github.com/ekolvah/trailer-search/commit/633d6d6c4a5623f992afd773089c0e9e3c2ca042))
+
 ## [0.3.0](https://github.com/ekolvah/trailer-search/compare/v0.2.1...v0.3.0) (2026-11-22)
 
 
