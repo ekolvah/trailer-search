@@ -15,6 +15,7 @@ from trailer_search.text import (
     title_is_film,
     title_is_series,
     title_season,
+    title_tokens,
     title_year_matches,
     title_years,
 )
@@ -33,9 +34,12 @@ def _is_sequel_number(token: str) -> bool:
     return token.isdigit() and not re.fullmatch(YEAR_PATTERN, token)
 
 
-def _title_tokens_in(film_tokens: list[str], cand_tokens: list[str]) -> bool:
+def _title_tokens_in(
+    film_tokens: list[str], cand_tokens: list[str], boundary: list[bool]
+) -> bool:
     """`film_tokens` occur consecutively and in order in `cand_tokens`, allowing one
-    interspersed numeric sequel token between title tokens."""
+    interspersed numeric sequel token between title tokens, and end where
+    `boundary[end]` is True (`boundary` has one more entry than `cand_tokens`)."""
     if not film_tokens:
         return False
 
@@ -50,7 +54,7 @@ def _title_tokens_in(film_tokens: list[str], cand_tokens: list[str]) -> bool:
                 ci += 1
             else:
                 break
-        return fi == len(film_tokens)
+        return fi == len(film_tokens) and boundary[ci]
 
     return any(aligns(s) for s in range(len(cand_tokens)))
 
@@ -116,7 +120,8 @@ class HeuristicStrategy:
 
     1. **relevance**: the candidate title contains `ru_title` or `original_title`
        (or `original_title` without its parenthesized edition suffix) tokens in order,
-       allowing one numeric sequel token, and its year matches a truthy profile year
+       allowing one numeric sequel token and ending at a boundary (the title's end,
+       punctuation, or a tail word), and its year matches a truthy profile year
        (with a season: names no year earlier than the profile year), and it carries
        trailer evidence: a trailer or teaser word, or a year; a film rejects a
        series-marked title unless its own title is marked, a series rejects a
@@ -132,6 +137,15 @@ class HeuristicStrategy:
     _TRAILER_WORDS = ("трейлер", "trailer", "дубляж")
     _TEASER_WORDS = ("тизер", "teaser")
     _EVIDENCE_WORDS = _TRAILER_WORDS + _TEASER_WORDS
+    # A word that may follow the film title without making it a longer title (design 3).
+    _TAIL_RE = re.compile(
+        r"\d|^(?:"
+        + "|".join(
+            _EVIDENCE_WORDS
+            + ("сезон", "season", "сериал", "series", "official", "final")
+        )
+        + ")"
+    )
 
     def pick(
         self, film_profile: FilmProfile, candidates: list[Candidate]
@@ -200,11 +214,16 @@ class HeuristicStrategy:
         reject_series: bool,
         candidate: Candidate,
     ) -> bool:
-        """Title-and-year match against the `_film_titles` variants, with trailer
+        """Title-and-year match against the `_film_titles` variants at a title
+        boundary, with trailer
         evidence (a trailer or teaser word, or a year); with `reject_series`, a
         series-marked title is not relevant, and for a series a film-marked one."""
-        cand_tokens = normalize_title(candidate.title).split()
-        if not any(_title_tokens_in(t, cand_tokens) for t in film_titles):
+        pairs = title_tokens(candidate.title)
+        cand_tokens = [t for t, _ in pairs]
+        # A title ending before token i is complete unless a non-tail word follows it.
+        boundary = [not spaced or bool(self._TAIL_RE.search(t)) for t, spaced in pairs]
+        boundary.append(True)
+        if not any(_title_tokens_in(t, cand_tokens, boundary) for t in film_titles):
             return False
         if reject_series and title_is_series(candidate.title):
             return False

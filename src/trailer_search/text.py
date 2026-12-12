@@ -49,10 +49,24 @@ def title_is_film(title: str) -> bool:
     return bool(_FILM_RE.search(normalize_title(title)))
 
 
+_WORD_RE = re.compile(r"[0-9a-zа-яё]+")
+
+
+def title_tokens(s: str) -> list[tuple[str, bool]]:
+    """Lowercased alphanumeric tokens, each with whether only whitespace stands between
+    it and the previous token: `Dune: Part Two` → `dune` False, `part` False, `two` True."""
+    lowered = s.lower()
+    tokens, end = [], 0
+    for m in _WORD_RE.finditer(lowered):
+        tokens.append((m.group(), lowered[end : m.start()].isspace()))
+        end = m.end()
+    return tokens
+
+
 def normalize_title(s: str) -> str:
     """Lowercase and collapse non-alphanumeric runs to single spaces for substring
     title matching: `Dune: Part Two!` → `dune part two`."""
-    return re.sub(r"[^0-9a-zа-яё]+", " ", s.lower()).strip()
+    return " ".join(t for t, _ in title_tokens(s))
 
 
 def has_cyrillic(s: str) -> bool:

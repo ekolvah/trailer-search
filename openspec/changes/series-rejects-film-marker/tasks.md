@@ -17,8 +17,8 @@
 
 ## 3. Title boundary
 
-- [ ] 3.1 Design 3: add `_WORD_RE` and `title_tokens` to `text.py` (with `normalize_title` built on it, `test_title_tokens` in `tests/test_text.py`); add `_TAIL_RE` from `_EVIDENCE_WORDS` to `strategy.py`; tokenize each candidate once in `_relevant` and make `_title_tokens_in` count an alignment only at a boundary; update the relevance docstrings. Verify: `python -m pytest tests/test_text.py tests/test_strategy.py tests/test_eval_baseline.py -q`
-- [ ] 3.2 Commit the group with its ticks
+- [x] 3.1 Design 3: add `_WORD_RE` and `title_tokens` to `text.py` (with `normalize_title` built on it, `test_title_tokens` in `tests/test_text.py`); add `_TAIL_RE` from `_EVIDENCE_WORDS` to `strategy.py`; tokenize each candidate once in `_relevant` and make `_title_tokens_in` count an alignment only at a boundary; update the relevance docstrings. Verify: `python -m pytest tests/test_text.py tests/test_strategy.py tests/test_eval_baseline.py -q`
+- [x] 3.2 Commit the group with its ticks
 
 ## 4. Verify
 

@@ -8,6 +8,7 @@ from trailer_search.text import (
     has_cyrillic,
     normalize_title,
     title_is_film,
+    title_tokens,
     title_year_matches,
     title_years,
 )
@@ -67,3 +68,11 @@ def test_title_years_names_standalone_years() -> None:
 )
 def test_title_is_film(title: str, expected: bool) -> None:
     assert title_is_film(title) is expected
+
+
+def test_title_tokens() -> None:
+    assert title_tokens("Careless | Official Trailer") == [
+        ("careless", False),
+        ("official", False),
+        ("trailer", True),
+    ]
