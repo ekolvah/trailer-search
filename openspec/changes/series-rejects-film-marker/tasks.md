@@ -4,9 +4,9 @@
 
 ## 1. RED
 
-- [ ] 1.1 Add to `tests/test_strategy.py`: `test_series_rejects_film_trailer` (the scenario pool: the issue #29 title without `возраст`, so only the film marker rejects it, then `9iSjA3KsDLA`), `test_film_keeps_film_marked`, `test_longer_title_not_relevant`, `test_spin_off_title_not_relevant`, `test_tail_word_keeps_candidate` (parametrized over the scenario's nine titles)
-- [ ] 1.2 Add `test_careless_series` (`@pytest.mark.live`) to `tests/test_live_ytdlp.py`, shaped as `test_ogon_series`, asserting `pick.video_id != "6J33sCZ1Yo0"`
-- [ ] 1.3 Run `agent-process check_red tests/test_strategy.py::test_series_rejects_film_trailer tests/test_strategy.py::test_longer_title_not_relevant tests/test_strategy.py::test_spin_off_title_not_relevant` and commit RED with these ticks (`test_film_keeps_film_marked` and `test_tail_word_keeps_candidate` already pass: they guard what must not change)
+- [x] 1.1 Add to `tests/test_strategy.py`: `test_series_rejects_film_trailer` (the scenario pool: the issue #29 title without `возраст`, so only the film marker rejects it, then `9iSjA3KsDLA`), `test_film_keeps_film_marked`, `test_longer_title_not_relevant`, `test_spin_off_title_not_relevant`, `test_tail_word_keeps_candidate` (parametrized over the scenario's nine titles)
+- [x] 1.2 Add `test_careless_series` (`@pytest.mark.live`) to `tests/test_live_ytdlp.py`, shaped as `test_ogon_series`, asserting `pick.video_id != "6J33sCZ1Yo0"`
+- [x] 1.3 Run `agent-process check_red tests/test_strategy.py::test_series_rejects_film_trailer tests/test_strategy.py::test_longer_title_not_relevant tests/test_strategy.py::test_spin_off_title_not_relevant` and commit RED with these ticks (`test_film_keeps_film_marked` and `test_tail_word_keeps_candidate` already pass: they guard what must not change)
 
 ## 2. Film marker for a series
 
