@@ -23,12 +23,12 @@
 ## 4. Verify
 
 - [x] 4.1 Run `/simplify` and commit its edits
-- [ ] 4.2 Run `openspec validate --strict --all`
-- [ ] 4.3 Run `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`
+- [x] 4.2 Run `openspec validate --strict --all`
+- [x] 4.3 Run `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`
 
 ## 5. Deliver
 
-- [ ] 5.1 Run `agent-process archive_change series-rejects-film-marker`, then `gh pr create --title "fix: series-rejects-film-marker" --body-file <report>` (report names issue 29 as a plain reference), then `gh pr merge <PR> --auto --squash`
+- [x] 5.1 Run `agent-process archive_change series-rejects-film-marker`, then `gh pr create --title "fix: series-rejects-film-marker" --body-file <report>` (report names issue 29 as a plain reference), then `gh pr merge <PR> --auto --squash`
 - [ ] 5.2 Run `agent-process wait_for_pr <PR>` and handle review threads per the Delivery procedure
 
 ## Scenario → test map
