@@ -28,6 +28,9 @@ When the profile gives a season, the year condition SHALL instead be that the ti
 film's year.
 A candidate's title SHALL also contain, case-insensitively, a trailer word (`трейлер`, `trailer`, `дубляж`),
 a teaser word (`тизер`, `teaser`) or a year.
+A title occurrence SHALL count only when the title ends after it, a character other than whitespace stands between it and the next word, or
+the next word is a tail word: it contains a digit, or begins, case-insensitively, with a trailer or teaser word
+listed above, `сезон`, `season`, `сериал`, `series`, `official` or `final`.
 
 #### Scenario: No relevant candidate
 - **WHEN** no candidate title contains either film title
@@ -84,6 +87,18 @@ a teaser word (`тизер`, `teaser`) or a year.
 #### Scenario: Live film trailer for Никогда не сдавайся
 - **WHEN** `find_trailer` runs with the yt-dlp retriever against live YouTube for the film `Никогда не сдавайся` / `Serangan Balik` / 2026
 - **THEN** the pick is not `SVw0YMdQ7es`, and a picked title contains a trailer or teaser word or names a year
+
+#### Scenario: Longer title is not relevant
+- **WHEN** the profile is the film `Беспечный` / `Careless` / 2026 and the only candidate is `Беспечный возраст - Русский Трейлер 2026`
+- **THEN** the pick has `video_id` None
+
+#### Scenario: Spin-off title is not relevant
+- **WHEN** the profile is the series `Избранные` / `The Chosen` / 2019 and the pool is `The Chosen Crucifixion | Official Trailer` then `The Chosen | Official Trailer`
+- **THEN** `The Chosen | Official Trailer` is picked with confidence 0.9
+
+#### Scenario: Tail word after the title keeps a candidate
+- **WHEN** the profile is the series `Титаны` / `Titans` / 2018 and the only candidate is one of `Titans Season 4 Trailer`, `TITANS S4 | Official Trailer | DC`, `Титаны сериал 2018 - Трейлер`, `Titans Official Trailer`, `Titans Final Trailer`, `Titans Teaser`, `Official Trailer: Titans`, `Titans series trailer`, `Титаны сезон 4 трейлер`
+- **THEN** that candidate is picked
 
 ### Requirement: Candidate ranking
 Relevant candidates SHALL be ranked by Cyrillic title first, then, for a series, by a series marker in the title
@@ -177,7 +192,9 @@ SHALL raise `ValueError` at construction.
 A title has a series marker when, case-insensitively, it names a season in a form listed under `Candidate ranking`,
 contains a word beginning with `сериал`, or contains the word `series`.
 For a film, a candidate whose title has a series marker SHALL NOT be relevant, unless the film's Russian or original
-title has a series marker itself. For a series, a candidate without a marker SHALL stay relevant.
+title has a series marker itself. A title has a film marker when, case-insensitively, it contains a word
+beginning with `фильм` or the word `movie`. For a series, a candidate whose title has a film marker SHALL NOT be
+relevant, and a candidate without a marker SHALL stay relevant.
 When the type is unknown, selection SHALL be unchanged.
 
 #### Scenario: Film rejects series markers
@@ -195,6 +212,18 @@ When the type is unknown, selection SHALL be unchanged.
 #### Scenario: Series keeps an unmarked trailer
 - **WHEN** the profile is the series `Мосгаз. Дело №12: Южный порт` / empty original title / 2025 and the only candidate is `Мосгаз. Дело №12: Южный порт | Официальный трейлер`
 - **THEN** that candidate is picked with confidence 0.9
+
+#### Scenario: Series rejects a film trailer
+- **WHEN** the profile is the series `Беспечный` / `Careless` / 2026 and the pool is `Беспечный - Русский Трейлер (Фильм, 2026)` then `Careless | Official Trailer | Channel 4`
+- **THEN** `Careless | Official Trailer | Channel 4` is picked
+
+#### Scenario: Film keeps a film-marked trailer
+- **WHEN** the profile is the film `Новичок` / `Novocaine` / 2025 and the only candidate is `Новичок (2025) Трейлер фильма`
+- **THEN** that candidate is picked with confidence 0.9
+
+#### Scenario: Live series trailer for Беспечный
+- **WHEN** `find_trailer` runs with the yt-dlp retriever against live YouTube for the series `Беспечный` / `Careless` / 2026
+- **THEN** the pick is not `6J33sCZ1Yo0`
 
 #### Scenario: Season contradicts a film
 - **WHEN** a `FilmProfile` is built with season 2 and `series` False
