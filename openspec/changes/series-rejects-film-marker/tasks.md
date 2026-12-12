@@ -10,10 +10,10 @@
 
 ## 2. Film marker for a series
 
-- [ ] 2.1 Design 1: add `title_is_film` to `text.py` with `test_title_is_film` in `tests/test_text.py`, parametrized: `Трейлер фильма`, `ТИЗЕР ФИЛЬМА`, `(Фильм, 2026)`, `(2024 Movie)` true; `трейлер мультфильма`, `Quiet Film 2012 Fan Edit`, `b00mdone Films` false. Verify: `python -m pytest tests/test_text.py -q`
-- [ ] 2.2 Design 2: in `_relevant` return False when `profile.series and title_is_film(candidate.title)`; update the class docstring's relevance item. Verify: `python -m pytest tests/test_strategy.py -q --deselect tests/test_strategy.py::test_longer_title_not_relevant --deselect tests/test_strategy.py::test_spin_off_title_not_relevant` (those two pass after Group 3)
-- [ ] 2.3 Verify live: `python -m pytest -m live tests/test_live_ytdlp.py::test_careless_series -q -s`
-- [ ] 2.4 Commit the group with its ticks
+- [x] 2.1 Design 1: add `title_is_film` to `text.py` with `test_title_is_film` in `tests/test_text.py`, parametrized: `Трейлер фильма`, `ТИЗЕР ФИЛЬМА`, `(Фильм, 2026)`, `(2024 Movie)` true; `трейлер мультфильма`, `Quiet Film 2012 Fan Edit`, `b00mdone Films` false. Verify: `python -m pytest tests/test_text.py -q`
+- [x] 2.2 Design 2: in `_relevant` return False when `profile.series and title_is_film(candidate.title)`; update the class docstring's relevance item. Verify: `python -m pytest tests/test_strategy.py -q --deselect tests/test_strategy.py::test_longer_title_not_relevant --deselect tests/test_strategy.py::test_spin_off_title_not_relevant` (those two pass after Group 3)
+- [x] 2.3 Verify live: `python -m pytest -m live tests/test_live_ytdlp.py::test_careless_series -q -s`
+- [x] 2.4 Commit the group with its ticks
 
 ## 3. Title boundary
 

@@ -12,6 +12,7 @@ from trailer_search.text import (
     YEAR_PATTERN,
     has_cyrillic,
     normalize_title,
+    title_is_film,
     title_is_series,
     title_season,
     title_year_matches,
@@ -118,7 +119,8 @@ class HeuristicStrategy:
        allowing one numeric sequel token, and its year matches a truthy profile year
        (with a season: names no year earlier than the profile year), and it carries
        trailer evidence: a trailer or teaser word, or a year; a film rejects a
-       series-marked title unless its own title is marked.
+       series-marked title unless its own title is marked, a series rejects a
+       film-marked title.
     2. **ranking** by `(season_hit, is_ru, series_hit, cast_hits, trailer_signal)`, descending
        and stable; a pick that misses the requested season gets a `season N fallback`
        reason suffix and a WARNING.
@@ -200,11 +202,13 @@ class HeuristicStrategy:
     ) -> bool:
         """Title-and-year match against the `_film_titles` variants, with trailer
         evidence (a trailer or teaser word, or a year); with `reject_series`, a
-        series-marked title is not relevant."""
+        series-marked title is not relevant, and for a series a film-marked one."""
         cand_tokens = normalize_title(candidate.title).split()
         if not any(_title_tokens_in(t, cand_tokens) for t in film_titles):
             return False
         if reject_series and title_is_series(candidate.title):
+            return False
+        if profile.series and title_is_film(candidate.title):
             return False
         normalized = " ".join(cand_tokens)
         if not any(w in normalized for w in self._EVIDENCE_WORDS) and not title_years(

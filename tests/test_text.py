@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+import pytest
+
 from trailer_search.text import (
     has_cyrillic,
     normalize_title,
+    title_is_film,
     title_year_matches,
     title_years,
 )
@@ -48,3 +51,19 @@ def test_title_with_film_year_and_other_year_matches() -> None:
 
 def test_title_years_names_standalone_years() -> None:
     assert title_years("Dune 2021 vs 1984 (4K) 20210") == {2021, 1984}
+
+
+@pytest.mark.parametrize(
+    ("title", "expected"),
+    [
+        ("Новичок (2025) Трейлер фильма", True),
+        ("ТИЗЕР ФИЛЬМА", True),
+        ("Беспечный возраст - Русский Трейлер (Фильм, 2026)", True),
+        ("Quiet Place (2024 Movie)", True),
+        ("Зверополис трейлер мультфильма", False),
+        ("Quiet Film 2012 Fan Edit", False),
+        ("Careless | Trailer | b00mdone Films", False),
+    ],
+)
+def test_title_is_film(title: str, expected: bool) -> None:
+    assert title_is_film(title) is expected

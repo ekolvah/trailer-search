@@ -14,6 +14,8 @@ _SEASON_RE = re.compile(
 )
 # Series markers (design 3): a season marker, a word beginning with `сериал`, the word `series`.
 _SERIES_RE = re.compile(rf"{_SEASON_RE.pattern}|\bсериал|\bseries\b")
+# Film markers: a word beginning with `фильм` (not `мультфильм`), the word `movie`.
+_FILM_RE = re.compile(r"\bфильм|\bmovie\b")
 
 
 def title_years(title: str) -> set[int]:
@@ -40,6 +42,11 @@ def title_season(title: str) -> int | None:
 def title_is_series(title: str) -> bool:
     """True when a video title carries a series marker."""
     return bool(_SERIES_RE.search(normalize_title(title)))
+
+
+def title_is_film(title: str) -> bool:
+    """True when a video title carries a film marker."""
+    return bool(_FILM_RE.search(normalize_title(title)))
 
 
 def normalize_title(s: str) -> str:
