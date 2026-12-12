@@ -501,7 +501,9 @@ def test_series_rejects_film_trailer() -> None:
     )
     cands = [
         Candidate(video_id="film", title="Беспечный - Русский Трейлер (Фильм, 2026)"),
-        Candidate(video_id="9iSjA3KsDLA", title="Careless | Official Trailer | Channel 4"),
+        Candidate(
+            video_id="9iSjA3KsDLA", title="Careless | Official Trailer | Channel 4"
+        ),
     ]
     assert _pick(film, cands).video_id == "9iSjA3KsDLA"
 
@@ -519,7 +521,9 @@ def test_longer_title_not_relevant() -> None:
     film = FilmProfile(
         ru_title="Беспечный", original_title="Careless", year=2026, series=False
     )
-    cands = [Candidate(video_id="other", title="Беспечный возраст - Русский Трейлер 2026")]
+    cands = [
+        Candidate(video_id="other", title="Беспечный возраст - Русский Трейлер 2026")
+    ]
     assert _pick(film, cands).video_id is None
 
 
@@ -550,5 +554,7 @@ def test_spin_off_title_not_relevant() -> None:
     ],
 )
 def test_tail_word_keeps_candidate(title: str) -> None:
-    film = FilmProfile(ru_title="Титаны", original_title="Titans", year=2018, series=True)
+    film = FilmProfile(
+        ru_title="Титаны", original_title="Titans", year=2018, series=True
+    )
     assert _pick(film, [Candidate(video_id="t", title=title)]).video_id == "t"
