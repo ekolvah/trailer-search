@@ -48,7 +48,8 @@ failed. The check `trailer-compare` runs it on every PR.
 
 It reads two sets: the public golden set and the owner's Lampa requests, kept in the
 private Langfuse dataset `lampa-requests`. The second needs `LANGFUSE_PUBLIC_KEY` and
-`LANGFUSE_SECRET_KEY` (a Viewer key is enough) and, outside the EU cloud,
+`LANGFUSE_SECRET_KEY` (a Viewer key is enough; the public key is the `pk-lf-…` value, not
+the project id, which GitHub would then mask in the report's links) and, outside the EU cloud,
 `LANGFUSE_BASE_URL`; `--golden-only` skips it.
 
 - **A request needs a label**: open its link from the report in Langfuse, set

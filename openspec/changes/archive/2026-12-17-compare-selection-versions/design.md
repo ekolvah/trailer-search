@@ -121,6 +121,9 @@
      получают (https://docs.github.com/en/code-security/dependabot/troubleshooting-dependabot/troubleshooting-dependabot-on-github-actions),
      и workflow по `head.repo.fork` и `github.actor == 'dependabot[bot]'` запускает их с `--golden-only` и пишет
      `::warning::`. В остальных PR без ключей — код 2: пропавший секрет не должен выглядеть зелёным.
+   - Публичный ключ — значение `pk-lf-…`. Langfuse принимает на его месте и id проекта, но GitHub скрывает значение
+     секрета в логе, и ссылки отчёта ломаются: прогон 50006014469 показал `/project/***/`. Поэтому id проекта в
+     `LANGFUSE_PUBLIC_KEY` — код 2.
    - Релизные PR проверку получают: на PR #28 ветки `release-please--branches--main` такой же workflow `pr-title`
      отработал.
    - Метка `regression-accepted` превращает в `::warning::` только код 3. Код 1 Python отдаёт сам, например при ошибке
