@@ -273,3 +273,38 @@ def test_record_fails_before_write_when_pinned_id_gone(
     assert "keep" in str(excinfo.value)
     assert [p.ru_title for p in seen] == ["Леший"]
     assert Path(path).read_text(encoding="utf-8") == before
+
+
+@pytest.mark.parametrize(
+    "fields",
+    [
+        {"season": "2"},
+        {"season": 2.5},
+        {"season": True},
+        {"season": 0},
+        {"series": "yes"},
+        {"season": 2, "series": False},
+    ],
+)
+def test_invalid_series_fields_rejected(write: Any, fields: dict[str, Any]) -> None:
+    case = _trap_case()
+    case["film"] = {**case["film"], **fields}
+    with pytest.raises(GoldenSetError):
+        load_golden_set(write([case]))
+
+
+@pytest.mark.parametrize(
+    ("part", "key"),
+    [
+        ("film", "ru_title"),
+        ("film", "original_title"),
+        ("candidate", "video_id"),
+        ("candidate", "title"),
+    ],
+)
+def test_non_string_text_rejected(write: Any, part: str, key: str) -> None:
+    case = _trap_case(correct=None, trap=[])
+    target = case["film"] if part == "film" else case["candidates"][0]
+    target[key] = None
+    with pytest.raises(GoldenSetError):
+        load_golden_set(write([case]))

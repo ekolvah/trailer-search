@@ -56,6 +56,8 @@ class GoldenCase:
     note: str
     # Pool candidates verified as another work; `classify` marks picking one wrong.
     trap: list[str] = field(default_factory=list)
+    # False when nobody has judged the request yet: `correct` then says nothing.
+    labelled: bool = True
 
 
 def classify(correct: str | list[str] | None, pick_id: str | None) -> Outcome:
@@ -88,12 +90,39 @@ def _require(entry: dict[str, Any], keys: tuple[str, ...], where: str) -> None:
             raise GoldenSetError(f"{where}: missing required field {key!r}")
 
 
+def _check_text(entry: dict[str, Any], keys: tuple[str, ...], where: str) -> None:
+    for key in keys:
+        if key in entry and not isinstance(entry[key], str):
+            raise GoldenSetError(
+                f"{where}: {key!r} must be str, got {type(entry[key]).__name__}"
+            )
+
+
+def _parse_series_fields(raw: dict[str, Any], where: str) -> dict[str, Any]:
+    """Only the fields present, so a `FilmProfile` without them still loads a set
+    that does not use them."""
+    fields = {k: raw[k] for k in ("season", "series") if raw.get(k) is not None}
+    for key, expected in (("season", int), ("series", bool)):
+        # `type`, not `isinstance`: bool is an int and would pass as a season.
+        if key in fields and type(fields[key]) is not expected:
+            raise GoldenSetError(
+                f"{where}: {key!r} must be {expected.__name__} or null, "
+                f"got {type(fields[key]).__name__}"
+            )
+    return fields
+
+
 def _parse_film(raw: Any, where: str) -> FilmProfile:
     if not isinstance(raw, dict):
         raise GoldenSetError(
             f"{where}: 'film' must be an object, got {type(raw).__name__}"
         )
     _require(raw, ("ru_title", "original_title", "year"), f"{where}.film")
+    _check_text(
+        raw,
+        ("ru_title", "original_title", "director", "genre", "description"),
+        f"{where}.film",
+    )
     year = raw["year"]
     if year is not None and not isinstance(year, int):
         raise GoldenSetError(
@@ -104,15 +133,22 @@ def _parse_film(raw: Any, where: str) -> FilmProfile:
         raise GoldenSetError(
             f"{where}.film: 'cast' must be a list, got {type(cast).__name__}"
         )
-    return FilmProfile(
-        ru_title=raw["ru_title"],
-        original_title=raw["original_title"],
-        year=year,
-        cast=cast,
-        director=raw.get("director", ""),
-        genre=raw.get("genre", ""),
-        description=raw.get("description", ""),
-    )
+    if not all(isinstance(name, str) for name in cast):
+        raise GoldenSetError(f"{where}.film: every 'cast' name must be str")
+    series_fields = _parse_series_fields(raw, f"{where}.film")
+    try:
+        return FilmProfile(
+            ru_title=raw["ru_title"],
+            original_title=raw["original_title"],
+            year=year,
+            cast=cast,
+            director=raw.get("director", ""),
+            genre=raw.get("genre", ""),
+            description=raw.get("description", ""),
+            **series_fields,
+        )
+    except ValueError as exc:
+        raise GoldenSetError(f"{where}.film: {exc}") from exc
 
 
 def _parse_candidates(raw: Any, where: str) -> list[Candidate]:
@@ -129,6 +165,11 @@ def _parse_candidates(raw: Any, where: str) -> list[Candidate]:
                 f"{spot}: candidate must be an object, got {type(cand).__name__}"
             )
         _require(cand, ("video_id", "title"), spot)
+        _check_text(
+            cand,
+            ("video_id", "title", "channel", "description", "published_at"),
+            spot,
+        )
         vid = cand["video_id"]
         if vid in seen:
             raise GoldenSetError(f"{spot}: duplicate candidate video_id {vid!r}")
@@ -211,33 +252,42 @@ def _parse_trap(
     return out
 
 
-def _parse_case(raw: Any, where: str) -> GoldenCase:
+def _parse_case(raw: Any, where: str, *, allow_unlabelled: bool = False) -> GoldenCase:
     if not isinstance(raw, dict):
         raise GoldenSetError(
             f"{where}: case must be an object, got {type(raw).__name__}"
         )
-    _require(raw, ("film", "correct", "candidates"), where)
+    _require(raw, ("film", "candidates"), where)
+    if not allow_unlabelled:
+        _require(raw, ("correct",), where)
     candidates = _parse_candidates(raw["candidates"], where)
     pool_ids = {c.video_id for c in candidates}
     valid_ids = pool_ids | _parse_tmdb_keys(raw.get("tmdb_videos", []), where)
-    correct = _parse_correct(raw["correct"], valid_ids, where)
+    correct = _parse_correct(raw.get("correct"), valid_ids, where)
     return GoldenCase(
         film=_parse_film(raw["film"], where),
         correct=correct,
         candidates=candidates,
         note=raw.get("note", ""),
         trap=_parse_trap(raw.get("trap", []), pool_ids, correct, where),
+        labelled="correct" in raw,
     )
 
 
-def load_golden_set(path: str | Path) -> list[GoldenCase]:
+def load_golden_set(
+    path: str | Path, *, allow_unlabelled: bool = False
+) -> list[GoldenCase]:
+    """Cases of the set; one without `correct` loads only with `allow_unlabelled`."""
     raw = json.loads(Path(path).read_text(encoding="utf-8"))
     if not isinstance(raw, list) or not raw:
         kind = type(raw).__name__ if not isinstance(raw, list) else "empty list"
         raise GoldenSetError(
             f"{path}: golden set must be a non-empty list (got {kind})"
         )
-    return [_parse_case(entry, f"{path}[{i}]") for i, entry in enumerate(raw)]
+    return [
+        _parse_case(entry, f"{path}[{i}]", allow_unlabelled=allow_unlabelled)
+        for i, entry in enumerate(raw)
+    ]
 
 
 # ── evaluation over find_trailer ──────────────────────────────────────────────
