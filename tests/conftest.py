@@ -49,7 +49,7 @@ def langfuse(monkeypatch: pytest.MonkeyPatch) -> Callable[..., Any]:
                 return json.dumps({"data": [{"id": "proj", "name": "p"}]}).encode()
             assert parts.path == "/api/public/dataset-items"
             query = parse_qs(parts.query)
-            assert query["datasetName"] == ["lampa-requests"]
+            assert query["datasetName"] == ["lampa-requests-missing"]
             page = int(query["page"][0])
             meta = {
                 "page": page,
