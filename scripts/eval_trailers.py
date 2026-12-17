@@ -56,6 +56,8 @@ class GoldenCase:
     note: str
     # Pool candidates verified as another work; `classify` marks picking one wrong.
     trap: list[str] = field(default_factory=list)
+    # False when nobody has judged the request yet: `correct` then says nothing.
+    labelled: bool = True
 
 
 def classify(correct: str | list[str] | None, pick_id: str | None) -> Outcome:
