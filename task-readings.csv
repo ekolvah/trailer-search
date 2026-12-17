@@ -6,3 +6,4 @@ pr,change,task_id,start,merged_at,hours,agent_hours,lines,plan_rounds,code_round
 17,film-series-type,issue-16,2026-11-22T17:12:44Z,2026-11-22T18:11:54Z,0.99,0.36,738,2,1,8.2385,139,3,2,1,
 25,require-trailer-evidence,issue-19,,2026-12-08T18:28:15Z,,,389,2,2,,,,,,telemetry: no token sample of ba149824-6cfb-4bd2-bbab-052dc8555917; telemetry: no token sample of db9cbd14-56d0-4477-b408-fa3267d94525
 38,compare-selection-versions,issue-36,2026-12-16T05:26:55Z,2026-12-17T08:58:12Z,27.52,1.43,1912,7,2,44.2578,356,17,6,18,
+35,series-rejects-film-marker,issue-29,2026-12-12T06:34:02Z,2026-12-17T10:40:56Z,124.11,0.52,1125,2,4,16.1324,218,5,3,3,
