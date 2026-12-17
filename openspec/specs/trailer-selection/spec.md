@@ -30,7 +30,8 @@ A candidate's title SHALL also contain, case-insensitively, a trailer word (`т�
 a teaser word (`тизер`, `teaser`) or a year.
 A title occurrence SHALL count only when the title ends after it, a character other than whitespace stands between it and the next word, or
 the next word is a tail word: it contains a digit, or begins, case-insensitively, with a trailer or teaser word
-listed above, `сезон`, `season`, `сериал`, `series`, `official`, `final`, `официальн` or `русск`.
+listed above, `сезон`, `season`, `сериал`, `series`, `official`, `final`, `официальн`, `русск`,
+`финальн`, `новый` or `фильм`.
 
 #### Scenario: No relevant candidate
 - **WHEN** no candidate title contains either film title
@@ -97,7 +98,11 @@ listed above, `сезон`, `season`, `сериал`, `series`, `official`, `fin
 - **THEN** `The Chosen | Official Trailer` is picked with confidence 0.9
 
 #### Scenario: Tail word after the title keeps a candidate
-- **WHEN** the profile is the series `Титаны` / `Titans` / 2018 and the only candidate is one of `Titans Season 4 Trailer`, `TITANS S4 | Official Trailer | DC`, `Титаны сериал 2018 - Трейлер`, `Titans Official Trailer`, `Titans Final Trailer`, `Titans Teaser`, `Official Trailer: Titans`, `Titans series trailer`, `Титаны Официальный трейлер (2018)`, `ТИТАНЫ Русский трейлер #1 (2018)`, `Титаны сезон 4 трейлер`
+- **WHEN** the profile is the series `Титаны` / `Titans` / 2018 and the only candidate is one of `Titans Season 4 Trailer`, `TITANS S4 | Official Trailer | DC`, `Титаны сериал 2018 - Трейлер`, `Titans Official Trailer`, `Titans Final Trailer`, `Titans Teaser`, `Official Trailer: Titans`, `Titans series trailer`, `Титаны Официальный трейлер (2018)`, `ТИТАНЫ Русский трейлер #1 (2018)`, `ТИТАНЫ Финальный трейлер (2018)`, `ТИТАНЫ новый Трейлер Русский 2018`, `Титаны сезон 4 трейлер`
+- **THEN** that candidate is picked
+
+#### Scenario: Film word after the title keeps a film candidate
+- **WHEN** the profile is the film `Форсаж 10` / `Fast X` / 2023 and the only candidate is `ФОРСАЖ 10 фильм 2023 - русский трейлер`
 - **THEN** that candidate is picked
 
 ### Requirement: Candidate ranking
