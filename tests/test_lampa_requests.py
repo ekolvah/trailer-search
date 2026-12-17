@@ -3,12 +3,14 @@
 from __future__ import annotations
 
 import os
+from http.server import BaseHTTPRequestHandler, HTTPServer
+from threading import Thread
 from typing import Any
 
 import pytest
 
 from scripts.eval_trailers import GoldenSetError
-from scripts.lampa_requests import load_lampa_requests
+from scripts.lampa_requests import http_get, load_lampa_requests
 
 
 def _item(item_id: str, **over: Any) -> dict[str, Any]:
@@ -75,3 +77,17 @@ def test_answer_outside_pool_rejected(langfuse: Any, answer: Any) -> None:
         load_lampa_requests(os.environ, get)
     assert "item-1" in str(excinfo.value)
     assert "typo" not in str(excinfo.value)
+
+
+def test_http_status_named() -> None:
+    class Unauthorized(BaseHTTPRequestHandler):
+        def do_GET(self) -> None:
+            self.send_error(401)
+
+        def log_message(self, format: str, *args: Any) -> None:
+            pass
+
+    with HTTPServer(("127.0.0.1", 0), Unauthorized) as server:
+        Thread(target=server.handle_request, daemon=True).start()
+        with pytest.raises(GoldenSetError, match="HTTP 401"):
+            http_get(f"http://127.0.0.1:{server.server_port}/", {})

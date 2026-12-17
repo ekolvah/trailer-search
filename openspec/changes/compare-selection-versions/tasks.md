@@ -10,10 +10,10 @@
 
 ## 2. Request set
 
-- [ ] 2.1 Design 7: in `scripts/eval_trailers.py` parse and type-check `season`/`series`, type-check the text fields, add `GoldenCase.labelled` and `load_golden_set(..., allow_unlabelled=False)`. Verify: `python -m pytest tests/test_eval_trailers.py tests/test_eval_baseline.py -q`
-- [ ] 2.2 Design 6–7: implement `scripts/lampa_requests.py`: keys and `LANGFUSE_BASE_URL` (default `https://cloud.langfuse.com`) from the environment, all pages, the total check, the item link (project id from `GET /api/public/projects`), the mapping to cases. Verify: `python -m pytest tests/test_lampa_requests.py -q`
+- [x] 2.1 Design 7: in `scripts/eval_trailers.py` parse and type-check `season`/`series`, type-check the text fields, add `GoldenCase.labelled` and `load_golden_set(..., allow_unlabelled=False)`. Verify: `python -m pytest tests/test_eval_trailers.py tests/test_eval_baseline.py -q`
+- [x] 2.2 Design 6–7: implement `scripts/lampa_requests.py`: keys and `LANGFUSE_BASE_URL` (default `https://cloud.langfuse.com`) from the environment, all pages, the total check, the item link (project id from `GET /api/public/projects`), the mapping to cases. Verify: `python -m pytest tests/test_lampa_requests.py -q`
 - [ ] 2.3 Through the Langfuse MCP create the dataset `lampa-requests` with an `expectedOutputSchema` for null or `{correct, trap?}`, and upload the 22 requests of `C:\Users\jadow\PycharmProjects\trailer-search-data\requests.json`: `film` and `candidates` to `input`, `correct` and `trap` to `expectedOutput`, `note` to `metadata`, random UUID ids. Verify by reading back: 22 items, 178 candidates, 3 labelled, contents equal to the file, compared by script. Open one item by the link form of design 6, with the person signed in to Langfuse, and correct the form if it fails. Keep the file
-- [ ] 2.4 Commit the group with its ticks
+- [x] 2.4 Commit the group with its ticks
 
 ## 3. Comparison
 
