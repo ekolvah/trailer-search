@@ -337,6 +337,17 @@ def test_lampa_unavailable(
     assert "Lampa" in captured.err
 
 
+def test_project_id_as_public_key_exits_two(
+    langfuse: Any, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    get = langfuse([_lampa_item()])
+    monkeypatch.setenv("LANGFUSE_PUBLIC_KEY", "proj")
+    assert main(BASE, get=get) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "LANGFUSE_PUBLIC_KEY" in captured.err
+
+
 def test_version_that_fails_exits_two(
     working_tree: Callable[[str], None], capsys: pytest.CaptureFixture[str]
 ) -> None:
