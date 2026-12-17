@@ -10,9 +10,9 @@
 
 ## 2. Russian metadata
 
-- [ ] 2.1 Design 1: add `"extractor_args": {"youtube": {"lang": ["ru"]}}` to `self._opts` in `src/trailer_search/ytdlp.py`. Verify: `python -m pytest tests/test_ytdlp.py -q`
-- [ ] 2.2 Verify live, all scenarios: `python -m pytest -m live tests/test_live_ytdlp.py -q -s`
-- [ ] 2.3 Commit the group with its ticks
+- [x] 2.1 Design 1: add `"extractor_args": {"youtube": {"lang": ["ru"]}}` to `self._opts` in `src/trailer_search/ytdlp.py`. Verify: `python -m pytest tests/test_ytdlp.py -q`
+- [x] 2.2 Verify live, all scenarios: `python -m pytest -m live tests/test_live_ytdlp.py -q -s`
+- [x] 2.3 Commit the group with its ticks
 
 ## 3. Verify
 
