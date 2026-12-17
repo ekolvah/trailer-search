@@ -550,6 +550,8 @@ def test_spin_off_title_not_relevant() -> None:
         "Titans Teaser",
         "Official Trailer: Titans",
         "Titans series trailer",
+        "Титаны Официальный трейлер (2018)",
+        "ТИТАНЫ Русский трейлер #1 (2018)",
         "Титаны сезон 4 трейлер",
     ],
 )
