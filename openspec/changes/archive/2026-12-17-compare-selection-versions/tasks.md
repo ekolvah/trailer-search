@@ -12,7 +12,7 @@
 
 - [x] 2.1 Design 7: in `scripts/eval_trailers.py` parse and type-check `season`/`series`, type-check the text fields, add `GoldenCase.labelled` and `load_golden_set(..., allow_unlabelled=False)`. Verify: `python -m pytest tests/test_eval_trailers.py tests/test_eval_baseline.py -q`
 - [x] 2.2 Design 6–7: implement `scripts/lampa_requests.py`: keys and `LANGFUSE_BASE_URL` (default `https://cloud.langfuse.com`) from the environment, all pages, the total check, the item link (project id from `GET /api/public/projects`), the mapping to cases. Verify: `python -m pytest tests/test_lampa_requests.py -q`
-- [ ] 2.3 Through the Langfuse MCP create the dataset `lampa-requests` with an `expectedOutputSchema` for null or `{correct, trap?}`, and upload the 22 requests of `C:\Users\jadow\PycharmProjects\trailer-search-data\requests.json`: `film` and `candidates` to `input`, `correct` and `trap` to `expectedOutput`, `note` to `metadata`, random UUID ids. Verify by reading back: 22 items, 178 candidates, 3 labelled, contents equal to the file, compared by script. Open one item by the link form of design 6, with the person signed in to Langfuse, and correct the form if it fails. Keep the file
+- [x] 2.3 Through the Langfuse MCP create the dataset `lampa-requests` with an `expectedOutputSchema` for null or `{correct, trap?}`, and upload the 22 requests of `C:\Users\jadow\PycharmProjects\trailer-search-data\requests.json`: `film` and `candidates` to `input`, `correct` and `trap` to `expectedOutput`, `note` to `metadata`, random UUID ids. Verify by reading back: 22 items, 178 candidates, 3 labelled, contents equal to the file, compared by script. Open one item by the link form of design 6, with the person signed in to Langfuse, and correct the form if it fails. Keep the file
 - [x] 2.4 Commit the group with its ticks
 
 ## 3. Comparison
@@ -33,18 +33,18 @@
 - [x] 5.1 Design 8: add `.github/workflows/trailer-compare.yml` — `pull_request` types `opened, synchronize, reopened, labeled, unlabeled`, `permissions: contents: read`, job `trailer-compare`; checkout with `fetch-depth: 2` and `persist-credentials: false`; the two Langfuse secrets only in the comparison step's `env`; `--golden-only` with a `::warning::` for a fork or `github.actor` `dependabot[bot]`; with the label only exit status 3 becomes a `::warning::`
 - [x] 5.2 Create the label: `gh label create regression-accepted --description "Accepted trailer-compare regression; set by the owner only"`
 - [x] 5.3 Commit the group with its ticks
-- [ ] 5.4 Ask the person to create an API key in the Langfuse project settings with Permissions: Viewer, not the default Full access, and to save its two halves as the repository secrets that the workflow of 5.1 reads; the agent never sees the values. Wait for the answer before group 7
+- [x] 5.4 Ask the person to create an API key in the Langfuse project settings with Permissions: Viewer, not the default Full access, and to save its two halves as the repository secrets that the workflow of 5.1 reads; the agent never sees the values. Wait for the answer before group 7
 - [x] 5.5 Check in the Langfuse documentation or with its support whether the Hobby access window hides dataset items older than 30 days, and record the answer in design 6. When it does or stays unknown, tell the person and keep the local copy
 
 ## 6. Verify
 
-- [ ] 6.1 Run `/simplify` and commit its edits
-- [ ] 6.2 Run `openspec validate --strict --all`
-- [ ] 6.3 Run `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`
+- [x] 6.1 Run `/simplify` and commit its edits
+- [x] 6.2 Run `openspec validate --strict --all`
+- [x] 6.3 Run `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`
 
 ## 7. Deliver
 
-- [ ] 7.1 Run `agent-process archive_change compare-selection-versions`, then `gh pr create --title "test: compare-selection-versions" --body-file <report>` (report names issue 36 as a plain reference and carries the output of 3.4), then `gh pr merge <PR> --auto --squash`
+- [x] 7.1 Run `agent-process archive_change compare-selection-versions`, then `gh pr create --title "test: compare-selection-versions" --body-file <report>` (report names issue 36 as a plain reference and carries the output of 3.4), then `gh pr merge <PR> --auto --squash`
 - [ ] 7.2 Run `agent-process wait_for_pr <PR>` and handle review threads per the Delivery procedure. Read the log of this PR's `trailer-compare` run: it compared 33 golden and at least 22 Lampa requests and found no differences; open one item by the link form the report builds
 - [ ] 7.3 Before asking for the approval, observe the gate on two throwaway draft PRs into this PR's branch, which also delete `agent-review.yml` and `agent-process.yml` to save paid reviews: one that makes a labelled request worse fails, then passes with a warning once the agent labels it (allowed on these drafts only); one that renames the dataset in `scripts/lampa_requests.py` fails with the label set. In the first the changed logic also moves a Lampa pick: search the raw logs of every run for each title and video id of the 22 requests, expecting none. `--golden-only` is observed on the next Dependabot PR. Close both unmerged and record the run ids in this PR
 - [ ] 7.4 After the merge the person adds the ruleset `trailer-compare`: the default branch, required status check `trailer-compare`, integration 15368, as in the ruleset `pr-title`. Verify: `gh api repos/ekolvah/trailer-search/rules/branches/main` lists the context
