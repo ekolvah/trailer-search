@@ -36,4 +36,25 @@ pip install -r requirements.txt -r requirements-dev.txt
 python -m pytest                                  # offline suite
 python -m pytest -m live tests/test_live_ytdlp.py # live yt-dlp search
 python -X utf8 scripts/eval_trailers.py           # golden-set scorecard and baseline
+python -m scripts.compare_trailers                # working tree against origin/main
 ```
+
+### Comparing two versions of the selection
+
+`python -m scripts.compare_trailers [--base REF] [--head REF]` runs both versions over the
+same saved candidates and lists every changed pick and every lost candidate. Exit status:
+0 nothing got worse, 3 a regression or a change that needs a label, 2 the comparison
+failed. The check `trailer-compare` runs it on every PR.
+
+It reads two sets: the public golden set and the owner's Lampa requests, kept in the
+private Langfuse dataset `lampa-requests`. The second needs `LANGFUSE_PUBLIC_KEY` and
+`LANGFUSE_SECRET_KEY` (a Viewer key is enough) and, outside the EU cloud,
+`LANGFUSE_BASE_URL`; `--golden-only` skips it.
+
+- **A request needs a label**: open its link from the report in Langfuse, set
+  `expectedOutput` to `{"correct": ["<video id>", ...]}`, or to `{"correct": null}` when no
+  candidate is a trailer of the film, and re-run the check.
+- **A regression is intended**: the owner, and nobody else, sets the PR label
+  `regression-accepted`. It accepts exit status 3 only.
+- **The repository is public**: a title or video id of a Lampa request never goes into a
+  test, an issue or a PR. Use the link of the dataset item.

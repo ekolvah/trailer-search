@@ -25,8 +25,8 @@
 
 ## 4. Docs
 
-- [ ] 4.1 Add to the Develop section of `README.md` the command and `--golden-only`, the environment variables, how to label a request in Langfuse (open the link, set `expectedOutput`, re-run the check), and the label `regression-accepted`, which only the owner sets; and that a Lampa title never goes into a test, issue or PR, only the item link
-- [ ] 4.2 Commit the group with its ticks
+- [x] 4.1 Add to the Develop section of `README.md` the command and `--golden-only`, the environment variables, how to label a request in Langfuse (open the link, set `expectedOutput`, re-run the check), and the label `regression-accepted`, which only the owner sets; and that a Lampa title never goes into a test, issue or PR, only the item link
+- [x] 4.2 Commit the group with its ticks
 
 ## 5. Gate
 
