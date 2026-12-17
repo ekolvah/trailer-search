@@ -122,5 +122,7 @@ def load_lampa_requests(env: Mapping[str, str], get: HttpGet) -> list[LampaReque
     # Langfuse accepts its project id as the public key, but as a CI secret the id is
     # masked in the log and breaks every item link.
     if env["LANGFUSE_PUBLIC_KEY"] == project:
-        raise LampaSetError("LANGFUSE_PUBLIC_KEY holds the project id, not a pk-lf- key")
+        raise LampaSetError(
+            "LANGFUSE_PUBLIC_KEY holds the project id, not a pk-lf- key"
+        )
     return [_parse_item(item, f"{base_url}/project/{project}") for item in active]
