@@ -17,7 +17,7 @@ from urllib.request import Request, urlopen
 from scripts.eval_trailers import GoldenCase, GoldenSetError, _parse_case
 from scripts.selection_worker import describe_error
 
-DATASET = "lampa-requests"
+DATASET = "lampa-requests-missing"
 DEFAULT_BASE_URL = "https://cloud.langfuse.com"
 _PAGE_SIZE = 100
 _TIMEOUT_S = 30
