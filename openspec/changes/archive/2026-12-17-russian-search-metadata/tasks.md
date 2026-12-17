@@ -16,13 +16,13 @@
 
 ## 3. Verify
 
-- [ ] 3.1 Run `/simplify` and commit its edits
-- [ ] 3.2 Run `openspec validate --strict --all`
-- [ ] 3.3 Run `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`
+- [x] 3.1 Run `/simplify` and commit its edits
+- [x] 3.2 Run `openspec validate --strict --all`
+- [x] 3.3 Run `pre-commit run --hook-stage manual --all-files --show-diff-on-failure`
 
 ## 4. Deliver
 
-- [ ] 4.1 Run `agent-process archive_change russian-search-metadata`, then `gh pr create --title "fix: russian-search-metadata" --body-file <report>` (report names issue 37 as a plain reference), then `gh pr merge <PR> --auto --squash`
+- [x] 4.1 Run `agent-process archive_change russian-search-metadata`, then `gh pr create --title "fix: russian-search-metadata" --body-file <report>` (report names issue 37 as a plain reference), then `gh pr merge <PR> --auto --squash`
 - [ ] 4.2 Run `agent-process wait_for_pr <PR>` and handle review threads per the Delivery procedure
 
 ## Scenario → test map
