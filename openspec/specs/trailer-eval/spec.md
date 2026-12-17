@@ -153,6 +153,10 @@ set is missing or corrupt, the Lampa set cannot be read in full, a version fails
   match the total Langfuse reports
 - **THEN** the command exits 2 and prints no report
 
+#### Scenario: Project id as the public key
+- **WHEN** `LANGFUSE_PUBLIC_KEY` holds the id of the Langfuse project
+- **THEN** the command exits 2, names the variable and prints no report
+
 #### Scenario: Version fails to run
 - **WHEN** one version raises while handling a request
 - **THEN** the command exits 2 and names the version that failed, even when the other version runs without one
