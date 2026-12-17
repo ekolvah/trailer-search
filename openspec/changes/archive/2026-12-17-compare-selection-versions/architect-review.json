@@ -1,0 +1,62 @@
+{
+  "verdict": "approve",
+  "round": 7,
+  "reviewer": "architect-reviewer",
+  "reasoning": "Все три находки раунда 6 закрыты в дизайне, спеке, задачах и карте; новых находок нет.",
+  "classes": {
+    "simpler": {
+      "evidence": "Рассмотрено: файл в репозитории раскрывает запросы, приватный репозиторий отклонил владелец (решение 6); эксперименты Langfuse не запускают две ревизии (решение 11); пакет langfuse — новая зависимость ради двух GET; журнал и импорт отклонил владелец (решение 9); запросы Lampa в golden set открыли бы названия (решения 5 и 7); красный только по очкам отвергает сценарий `Accepted candidate lost behind an unchanged outcome`.",
+      "result": "ok"
+    },
+    "map": {
+      "evidence": "24 сценария дельты, 24 строки карты, имена совпадают (сверено скриптом): 20 с тестом, 4 с `n/a` и наблюдением (7.3 и следующий PR Dependabot). `test_lampa_unavailable` теперь вызывает `main` без `--golden-only`, включая пустые ключи, и ждёт код 2 и пустой stdout; фильтр 3.2 его захватывает. `test_lampa_failure_has_no_content` покрывает негодный элемент, исключение версии и исключение при сравнении.",
+      "result": "ok"
+    },
+    "red": {
+      "evidence": "1.1–1.3: заглушки с NotImplementedError позволяют собрать модули; тесты eval_trailers падают на нынешнем коде (`_parse_film` не читает season и series, null в текстовых полях проходит). Швы названы: HTTP-двойник, GOLDEN_PATH, константа src с подставным пакетом; маркеры в каждом поле для тестов приватности.",
+      "result": "ok"
+    },
+    "platform": {
+      "evidence": "Права Viewer: цитата и ссылка rbac#api-key-permissions в решении 8, поле Permissions названо в 5.4; сверено со страницей в раунде 6. Форма ссылки на элемент записана в решении 6 с пометкой, что документации нет; её проверяет 2.3 до появления проверки CI. Сверено с копией OpenAPI: страницы и `meta.totalItems`, `GET /api/public/projects`, `expectedOutputSchema`, необязательный id. Репозиторий не форк, `head.repo.fork` применим. Окно Hobby не подтверждено и вынесено в 5.5, локальная копия остаётся.",
+      "result": "ok"
+    },
+    "replaced": {
+      "evidence": "Обязательное `correct` ослаблено флагом: цена и остаточная защита в решении 7, golden set флага не получает. Офлайновый прогон заменён чтением Langfuse: недоступность описана в Risks, код 2. Файл и журнал заменены датасетом с причинами (решения 6 и 9). Локальный файл 22 запросов остаётся до ответа на 5.5. Без секретов остаётся golden set с предупреждением (решение 8).",
+      "result": "ok"
+    },
+    "catcher": {
+      "evidence": "Прослежено: нет ключа → код 2 → красная проверка с меткой и без. Исключение в родителе → только тип и `файл:строка`, текст лишь у ошибок этапов ref и golden set (решение 6). Сбой импорта до `main` → код 1 → красная проверка: метка пропускает только 3 (решение 8, 5.1, спека gate). Вывод процессов версий перехвачен. Названия в тестах и PR закрывает запись в README (Risks, 4.1).",
+      "result": "ok"
+    },
+    "length": {
+      "evidence": "Слов в предложениях: Version comparison 35, 21, 32, 14; Lampa request privacy 33, 23; Comparison verdict 37, 13, 29, 19; Comparison failure 46; Lampa request set 14, 35, 9, 10, 22; Pull request gate 49, 32. Тесты проверяют нормы privacy, verdict и failure, около 160 из 200 слов. Без теста остаются `origin/main` по умолчанию и улучшения по отдельным кандидатам, приемлемо; gate наблюдается в 7.3.",
+      "result": "ok"
+    },
+    "bespoke": {
+      "evidence": "`## Standard approach` называет регрессионный прогон по замороженному набору, сравнение по кейсам и датасет Langfuse; хранение, разметка и схема ответа отданы Langfuse. Свой код обоснован: compare_trailers.py — решение 11, selection_worker.py — 2, lampa_requests.py — 6, workflow — 8.",
+      "result": "ok"
+    }
+  },
+  "scenario_coverage": [
+    {
+      "capability": "trailer-eval",
+      "scenario": "Regression without the label",
+      "reason": "Поведение GitHub Actions, наблюдается в 7.3"
+    },
+    {
+      "capability": "trailer-eval",
+      "scenario": "Accepted regression",
+      "reason": "Поведение GitHub Actions, наблюдается в 7.3"
+    },
+    {
+      "capability": "trailer-eval",
+      "scenario": "Failed comparison with the label",
+      "reason": "Поведение GitHub Actions, наблюдается в 7.3"
+    },
+    {
+      "capability": "trailer-eval",
+      "scenario": "Pull request without secrets",
+      "reason": "Поведение GitHub Actions, наблюдается на следующем PR Dependabot (7.3)"
+    }
+  ]
+}

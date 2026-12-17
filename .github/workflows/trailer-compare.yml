@@ -1,0 +1,40 @@
+name: trailer-compare
+
+# Fails a PR that makes the trailer selection worse on the saved requests. The job key is
+# the context the `trailer-compare` ruleset requires. Standard library only: no install step.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled, unlabeled]
+
+permissions:
+  contents: read
+
+jobs:
+  trailer-compare:
+    runs-on: ubuntu-latest
+    steps:
+      # The merge commit and its first parent, which is the base.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - name: Compare with the base
+        env:
+          LANGFUSE_PUBLIC_KEY: ${{ secrets.LANGFUSE_PUBLIC_KEY }}
+          LANGFUSE_SECRET_KEY: ${{ secrets.LANGFUSE_SECRET_KEY }}
+          # GitHub gives these PRs no secrets.
+          NO_SECRETS: ${{ github.event.pull_request.head.repo.fork || github.actor == 'dependabot[bot]' }}
+          ACCEPTED: ${{ contains(github.event.pull_request.labels.*.name, 'regression-accepted') }}
+        run: |
+          args=(--base HEAD^1)
+          if [ "$NO_SECRETS" = true ]; then
+            echo "::warning::No Langfuse secrets for this PR: only the golden set is compared"
+            args+=(--golden-only)
+          fi
+          status=0
+          python -m scripts.compare_trailers "${args[@]}" || status=$?
+          if [ "$status" = 3 ] && [ "$ACCEPTED" = true ]; then
+            echo "::warning::Regression accepted by the label regression-accepted"
+            status=0
+          fi
+          exit "$status"
