@@ -490,3 +490,83 @@ def test_named_year_is_trailer_evidence() -> None:
 def test_teaser_word_is_trailer_evidence() -> None:
     cands = [Candidate(video_id="teaser", title="Serangan Balik | Teaser")]
     assert _pick(_never_give_up(), cands).video_id == "teaser"
+
+
+# ── series rejects a film marker, title boundary (issue #29) ──────────────────
+
+
+def test_series_rejects_film_trailer() -> None:
+    film = FilmProfile(
+        ru_title="Беспечный", original_title="Careless", year=2026, series=True
+    )
+    cands = [
+        Candidate(video_id="film", title="Беспечный - Русский Трейлер (Фильм, 2026)"),
+        Candidate(
+            video_id="9iSjA3KsDLA", title="Careless | Official Trailer | Channel 4"
+        ),
+    ]
+    assert _pick(film, cands).video_id == "9iSjA3KsDLA"
+
+
+def test_film_keeps_film_marked() -> None:
+    film = FilmProfile(
+        ru_title="Новичок", original_title="Novocaine", year=2025, series=False
+    )
+    cands = [Candidate(video_id="film", title="Новичок (2025) Трейлер фильма")]
+    pick = _pick(film, cands)
+    assert (pick.video_id, pick.confidence) == ("film", 0.9)
+
+
+def test_longer_title_not_relevant() -> None:
+    film = FilmProfile(
+        ru_title="Беспечный", original_title="Careless", year=2026, series=False
+    )
+    cands = [
+        Candidate(video_id="other", title="Беспечный возраст - Русский Трейлер 2026")
+    ]
+    assert _pick(film, cands).video_id is None
+
+
+def test_spin_off_title_not_relevant() -> None:
+    film = FilmProfile(
+        ru_title="Избранные", original_title="The Chosen", year=2019, series=True
+    )
+    cands = [
+        Candidate(video_id="spin", title="The Chosen Crucifixion | Official Trailer"),
+        Candidate(video_id="chosen", title="The Chosen | Official Trailer"),
+    ]
+    pick = _pick(film, cands)
+    assert (pick.video_id, pick.confidence) == ("chosen", 0.9)
+
+
+@pytest.mark.parametrize(
+    "title",
+    [
+        "Titans Season 4 Trailer",
+        "TITANS S4 | Official Trailer | DC",
+        "Титаны сериал 2018 - Трейлер",
+        "Titans Official Trailer",
+        "Titans Final Trailer",
+        "Titans Teaser",
+        "Official Trailer: Titans",
+        "Titans series trailer",
+        "Титаны Официальный трейлер (2018)",
+        "ТИТАНЫ Русский трейлер #1 (2018)",
+        "ТИТАНЫ Финальный трейлер (2018)",
+        "ТИТАНЫ новый Трейлер Русский 2018",
+        "Титаны сезон 4 трейлер",
+    ],
+)
+def test_tail_word_keeps_candidate(title: str) -> None:
+    film = FilmProfile(
+        ru_title="Титаны", original_title="Titans", year=2018, series=True
+    )
+    assert _pick(film, [Candidate(video_id="t", title=title)]).video_id == "t"
+
+
+def test_film_word_after_the_title_keeps_a_film_candidate() -> None:
+    film = FilmProfile(
+        ru_title="Форсаж 10", original_title="Fast X", year=2023, series=False
+    )
+    cand = Candidate(video_id="f", title="ФОРСАЖ 10 фильм 2023 - русский трейлер")
+    assert _pick(film, [cand]).video_id == "f"

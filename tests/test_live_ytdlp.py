@@ -81,3 +81,13 @@ def test_never_give_up_film() -> None:
         title = normalize_title(pick.title)
         words = HeuristicStrategy._EVIDENCE_WORDS  # pylint: disable=protected-access
         assert any(w in title for w in words) or title_years(pick.title), pick
+
+
+@pytest.mark.live
+def test_careless_series() -> None:
+    pick = find_trailer(
+        FilmProfile("Беспечный", "Careless", 2026, series=True),
+        YtDlpRetriever(socket_timeout=4),
+    )
+    print(f"pick={pick}")
+    assert pick.video_id != "6J33sCZ1Yo0", pick
