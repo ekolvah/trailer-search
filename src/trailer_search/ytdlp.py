@@ -39,6 +39,7 @@ class YtDlpRetriever:
             "socket_timeout": socket_timeout,
             "retries": 0,
             "extractor_retries": 0,
+            "extractor_args": {"youtube": {"lang": ["ru"]}},
         }
 
     def search_candidates(self, profile: FilmProfile) -> list[Candidate]:

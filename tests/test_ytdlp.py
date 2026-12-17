@@ -118,6 +118,8 @@ def test_flat_search_bounded_options() -> None:
             "--socket-timeout",
             "4",
             "--flat-playlist",
+            "--extractor-args",
+            "youtube:lang=ru",
         ]
     ).ydl_opts
     defaults = yt_dlp.parse_options([]).ydl_opts
@@ -127,6 +129,7 @@ def test_flat_search_bounded_options() -> None:
         "extractor_retries",
         "socket_timeout",
         "extract_flat",
+        "extractor_args",
     }
     assert len(calls) == 2
     for call in calls:
