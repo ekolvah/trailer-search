@@ -5342,5 +5342,248 @@
     ],
     "note": "seed: #10 (год производства 2025, трейлеры названы годом премьеры 2026; live yt-dlp 2026-11-18)",
     "tmdb_videos": []
+  },
+  {
+    "film": {
+      "ru_title": "Форсаж 9",
+      "original_title": "F9",
+      "year": 2021
+    },
+    "correct": [
+      "ojXozl0WbHk",
+      "WW2ILkB50ws",
+      "lQvVPb0VB0g"
+    ],
+    "candidates": [
+      {
+        "video_id": "XsXUVWy-Ld8",
+        "title": "FAST & FURIOUS 9 | Trailer 1 | In Theaters May 19",
+        "channel": "Universal Pictures Russia",
+        "published_at": ""
+      },
+      {
+        "video_id": "uyPLu4E45So",
+        "title": "FAST & FURIOUS 9 | Trailer 2 | In Theaters May 19",
+        "channel": "Universal Pictures Russia",
+        "published_at": ""
+      },
+      {
+        "video_id": "ojXozl0WbHk",
+        "title": "Форсаж 9 — Русский трейлер #3 (2021) Flarrow Films",
+        "channel": "Flarrow Films - Перевод и Озвучивание",
+        "published_at": ""
+      },
+      {
+        "video_id": "0by9owZlXXM",
+        "title": "«Форсаж 9» (2021) | Смотрите в Okko",
+        "channel": "Онлайн-кинотеатр Okko",
+        "published_at": ""
+      },
+      {
+        "video_id": "46sqefvYj-0",
+        "title": "Форсаж 9: Нестримна сага. Офіційний трейлер (український)",
+        "channel": "B&H Film Distribution Company",
+        "published_at": ""
+      },
+      {
+        "video_id": "5eblKqTZ-0Q",
+        "title": "F9 - Our Return to Theaters",
+        "channel": "The Fast Saga",
+        "published_at": ""
+      },
+      {
+        "video_id": "aSiDu3Ywi8E",
+        "title": "F9 - Official Trailer [HD]",
+        "channel": "The Fast Saga",
+        "published_at": ""
+      },
+      {
+        "video_id": "fEE4RO-_jug",
+        "title": "F9 - Official Trailer 2",
+        "channel": "The Fast Saga",
+        "published_at": ""
+      },
+      {
+        "video_id": "FUK2kdPsBws",
+        "title": "Fast & Furious 9 – Official Trailer (Universal Pictures) HD",
+        "channel": "Universal Pictures UK",
+        "published_at": ""
+      },
+      {
+        "video_id": "proTVrB2y_I",
+        "title": "F9: The Fast Saga (2021) - Brian Returns - Ending Scene (HD)",
+        "channel": "MovieClips",
+        "published_at": ""
+      },
+      {
+        "video_id": "WW2ILkB50ws",
+        "title": "ФОРСАЖ 9 Финальный русский трейлер (2021) Вин Дизель Action HD",
+        "channel": "FRESH Trailers",
+        "published_at": ""
+      },
+      {
+        "video_id": "lQvVPb0VB0g",
+        "title": "ФОРСАЖ 9 Финальный трейлер (2021)",
+        "channel": "Trailer Movie",
+        "published_at": ""
+      }
+    ],
+    "note": "seed: #29 (слово «финальный» сразу после названия; live yt-dlp 2026-12-17, WW2ILkB50ws, lQvVPb0VB0g — из прямого запроса «<название> <год> новый/HD/дублированный/финальный трейлер»)",
+    "tmdb_videos": []
+  },
+  {
+    "film": {
+      "ru_title": "Суперсемейка 2",
+      "original_title": "Incredibles 2",
+      "year": 2018
+    },
+    "correct": [
+      "fT2WBr8Cy5U",
+      "Hwa2rX_c5zI",
+      "qKG4tViZowY",
+      "oMfmNGELbVY"
+    ],
+    "candidates": [
+      {
+        "video_id": "fT2WBr8Cy5U",
+        "title": "Суперсемейка 2 — Русский трейлер (2018)",
+        "channel": "iVideos",
+        "published_at": ""
+      },
+      {
+        "video_id": "Hwa2rX_c5zI",
+        "title": "Суперсемейка 2 — Русский трейлер #2 (2018)",
+        "channel": "iVideos",
+        "published_at": ""
+      },
+      {
+        "video_id": "u7lbhr4d_aA",
+        "title": "Суперсемейка 2 — Русский тизер-трейлер (2018)",
+        "channel": "iVideos",
+        "published_at": ""
+      },
+      {
+        "video_id": "i5qOzqD9Rms",
+        "title": "Incredibles 2 Official Trailer",
+        "channel": "Pixar",
+        "published_at": ""
+      },
+      {
+        "video_id": "qKG4tViZowY",
+        "title": "СУПЕРСЕМЕЙКА 2 трейлер 2 (Русский) 2018",
+        "channel": "FilmSelect Россия",
+        "published_at": ""
+      },
+      {
+        "video_id": "c8GELmpvzuk",
+        "title": "INCREDIBLES 2 Official Trailer (2018) Animation, Superhero Team Movie HD",
+        "channel": "ONE Media",
+        "published_at": ""
+      },
+      {
+        "video_id": "ZJDMWVZta3M",
+        "title": "Incredibles 2 Official Teaser Trailer",
+        "channel": "Pixar",
+        "published_at": ""
+      },
+      {
+        "video_id": "h5lJTcChkoA",
+        "title": "Incredibles 2 Fight Scene in Full: Jack-Jack vs. Raccoon (Exclusive)",
+        "channel": "Entertainment Tonight",
+        "published_at": ""
+      },
+      {
+        "video_id": "YBpdL9hSac4",
+        "title": "Incredibles 2 - Olympics Sneak Peek",
+        "channel": "Pixar",
+        "published_at": ""
+      },
+      {
+        "video_id": "oMfmNGELbVY",
+        "title": "СУПЕРСЕМЕЙКА 2 новый Трейлер Русский 2018",
+        "channel": "КИНОХАЙП",
+        "published_at": ""
+      }
+    ],
+    "note": "seed: #29 (слово «новый» сразу после названия; live yt-dlp 2026-12-17, oMfmNGELbVY — из прямого запроса «<название> <год> новый/HD/дублированный/финальный трейлер»)",
+    "tmdb_videos": []
+  },
+  {
+    "film": {
+      "ru_title": "Форсаж 10",
+      "original_title": "Fast X",
+      "year": 2023
+    },
+    "correct": [
+      "SBZGp9edOVk",
+      "6gxgiOtObNA",
+      "epsrXAAT8cs",
+      "4xnJPNF6dlk",
+      "t2g6OPDMU2s"
+    ],
+    "candidates": [
+      {
+        "video_id": "SBZGp9edOVk",
+        "title": "Форсаж 10 — Официальный дублированный трейлер (2023)",
+        "channel": "Kinoman",
+        "published_at": ""
+      },
+      {
+        "video_id": "6gxgiOtObNA",
+        "title": "Форсаж 10 💥 Русский трейлер #1 💥 Фильм 2023",
+        "channel": "Ромарио ",
+        "published_at": ""
+      },
+      {
+        "video_id": "epsrXAAT8cs",
+        "title": "Форсаж 10 🔥 Fast X 🔥 Трейлер 🔥 Фильм 2023",
+        "channel": "Fox Studio Trailers",
+        "published_at": ""
+      },
+      {
+        "video_id": "32RAq6JzY-w",
+        "title": "FAST X | Official Trailer",
+        "channel": "The Fast Saga",
+        "published_at": ""
+      },
+      {
+        "video_id": "4xnJPNF6dlk",
+        "title": "Форсаж 10 (2023) 🎦 Тизер-трейлер",
+        "channel": "Mega Movie",
+        "published_at": ""
+      },
+      {
+        "video_id": "aOb15GVFZxU",
+        "title": "FAST X | Official Trailer 2",
+        "channel": "The Fast Saga",
+        "published_at": ""
+      },
+      {
+        "video_id": "1w90tQTzJz8",
+        "title": "FAST X | Ensemble",
+        "channel": "The Fast Saga",
+        "published_at": ""
+      },
+      {
+        "video_id": "NMvZXKvbEy8",
+        "title": "Fast X (2023) - Hobbs Returns Scene | Movieclips",
+        "channel": "Movieclips",
+        "published_at": ""
+      },
+      {
+        "video_id": "1uDl6cjH6Mc",
+        "title": "FAST X | Official Hindi Trailer (Universal Studios) - HD",
+        "channel": "Universal Pictures India",
+        "published_at": ""
+      },
+      {
+        "video_id": "t2g6OPDMU2s",
+        "title": "ФОРСАЖ 10 фильм 2023 - русский трейлер",
+        "channel": "Киномания",
+        "published_at": ""
+      }
+    ],
+    "note": "seed: #29 (слово «фильм» сразу после названия; live yt-dlp 2026-12-17, t2g6OPDMU2s — из прямого запроса «<название> <год> новый/HD/дублированный/финальный трейлер»)",
+    "tmdb_videos": []
   }
 ]

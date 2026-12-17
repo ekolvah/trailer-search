@@ -552,6 +552,8 @@ def test_spin_off_title_not_relevant() -> None:
         "Titans series trailer",
         "Титаны Официальный трейлер (2018)",
         "ТИТАНЫ Русский трейлер #1 (2018)",
+        "ТИТАНЫ Финальный трейлер (2018)",
+        "ТИТАНЫ новый Трейлер Русский 2018",
         "Титаны сезон 4 трейлер",
     ],
 )
@@ -560,3 +562,11 @@ def test_tail_word_keeps_candidate(title: str) -> None:
         ru_title="Титаны", original_title="Titans", year=2018, series=True
     )
     assert _pick(film, [Candidate(video_id="t", title=title)]).video_id == "t"
+
+
+def test_film_word_after_the_title_keeps_a_film_candidate() -> None:
+    film = FilmProfile(
+        ru_title="Форсаж 10", original_title="Fast X", year=2023, series=False
+    )
+    cand = Candidate(video_id="f", title="ФОРСАЖ 10 фильм 2023 - русский трейлер")
+    assert _pick(film, [cand]).video_id == "f"
