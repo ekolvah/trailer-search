@@ -91,3 +91,20 @@ def test_careless_series() -> None:
     )
     print(f"pick={pick}")
     assert pick.video_id != "6J33sCZ1Yo0", pick
+
+
+@pytest.mark.live
+def test_russian_titles_untranslated() -> None:
+    candidates = YtDlpRetriever(socket_timeout=4).search_candidates(
+        FilmProfile(
+            "Химкинские ведьмы", "Химкинские ведьмы", 2025, season=2, series=True
+        )
+    )
+    print(f"candidates={candidates}")
+    titles = {
+        c.video_id: c.title
+        for c in candidates
+        if c.video_id in {"1XL4V3Am-Ec", "l10ru6RiUtY"}
+    }
+    assert titles, candidates
+    assert all(has_cyrillic(t) for t in titles.values()), titles

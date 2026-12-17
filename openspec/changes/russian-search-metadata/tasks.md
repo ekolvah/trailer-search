@@ -4,9 +4,9 @@
 
 ## 1. RED
 
-- [ ] 1.1 Extend `test_flat_search_bounded_options` in `tests/test_ytdlp.py`: add `"--extractor-args", "youtube:lang=ru"` to its `parse_options` list and `"extractor_args"` to the expected key set
-- [ ] 1.2 Add `test_russian_titles_untranslated` (`@pytest.mark.live`) to `tests/test_live_ytdlp.py`: `search_candidates(FilmProfile("Химкинские ведьмы", "Химкинские ведьмы", 2025, season=2, series=True))` returns at least one of `1XL4V3Am-Ec`, `l10ru6RiUtY`, and each one returned has a Cyrillic title
-- [ ] 1.3 Run `agent-process check_red tests/test_ytdlp.py::test_flat_search_bounded_options` and commit RED with these ticks
+- [x] 1.1 Extend `test_flat_search_bounded_options` in `tests/test_ytdlp.py`: add `"--extractor-args", "youtube:lang=ru"` to its `parse_options` list and `"extractor_args"` to the expected key set
+- [x] 1.2 Add `test_russian_titles_untranslated` (`@pytest.mark.live`) to `tests/test_live_ytdlp.py`: `search_candidates(FilmProfile("Химкинские ведьмы", "Химкинские ведьмы", 2025, season=2, series=True))` returns at least one of `1XL4V3Am-Ec`, `l10ru6RiUtY`, and each one returned has a Cyrillic title
+- [x] 1.3 Run `agent-process check_red tests/test_ytdlp.py::test_flat_search_bounded_options` and commit RED with these ticks
 
 ## 2. Russian metadata
 
