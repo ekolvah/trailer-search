@@ -1,3 +1,7 @@
+## 0. Delivery start
+
+- [x] 0.1 Correction on the branch of PR 38, tracking issue 36; no start of its own
+
 ## 1. Correction
 
 - [x] 1.1 RED: `agent-process check_red tests/test_compare_trailers.py::test_project_id_as_public_key_exits_two`
