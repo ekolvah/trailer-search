@@ -143,7 +143,7 @@ class HeuristicStrategy:
         + "|".join(
             _EVIDENCE_WORDS
             + ("сезон", "season", "сериал", "series", "official", "final")
-            + ("официальн", "русск")
+            + ("официальн", "русск", "финальн", "новый", "фильм")
         )
         + ")"
     )
