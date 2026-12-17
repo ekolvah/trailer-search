@@ -17,11 +17,11 @@
 
 ## 3. Comparison
 
-- [ ] 3.1 Design 2–3: add `scripts/selection_worker.py` (picks, per-candidate relevance, the error on failure); 3.2 verifies it
-- [ ] 3.2 Design 1–2: in `scripts/compare_trailers.py` resolve and extract a ref, run the worker per version and set, map every failure to exit 2, for Lampa without content (design 6); call `_ensure_utf8_stdout` first. Verify: `python -m pytest tests/test_compare_trailers.py -q -k "fails or unknown_ref or corrupt or failure or unavailable"`
-- [ ] 3.3 Design 4–5 and 10: compare the results, render the Markdown report with exit 0/3. Verify: `python -m pytest tests/test_compare_trailers.py -q`
-- [ ] 3.4 Reproduce PR #35: `git fetch origin pull/35/head`, then call `main(["--base", "73f9dd4", "--head", "6670cc3"])` from a throwaway script outside the repository that serves the local 22 requests through the HTTP double, so no key is needed. Expect exit 3, 2 changed picks, 4 lost candidates and none gained, 2 regressions, 1 improvement, and no title or video id of the 22 requests in the output; keep it for the PR body
-- [ ] 3.5 Commit the group with its ticks
+- [x] 3.1 Design 2–3: add `scripts/selection_worker.py` (picks, per-candidate relevance, the error on failure); 3.2 verifies it
+- [x] 3.2 Design 1–2: in `scripts/compare_trailers.py` resolve and extract a ref, run the worker per version and set, map every failure to exit 2, for Lampa without content (design 6); call `_ensure_utf8_stdout` first. Verify: `python -m pytest tests/test_compare_trailers.py -q -k "fails or unknown_ref or corrupt or failure or unavailable"`
+- [x] 3.3 Design 4–5 and 10: compare the results, render the Markdown report with exit 0/3. Verify: `python -m pytest tests/test_compare_trailers.py -q`
+- [x] 3.4 Reproduce PR #35: `git fetch origin pull/35/head`, then call `main(["--base", "73f9dd4", "--head", "6670cc3"])` from a throwaway script outside the repository that serves the local 22 requests through the HTTP double, so no key is needed. Expect exit 3, 2 changed picks, 4 lost candidates and none gained, 2 regressions, 1 improvement, and no title or video id of the 22 requests in the output; keep it for the PR body
+- [x] 3.5 Commit the group with its ticks
 
 ## 4. Docs
 
