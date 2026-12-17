@@ -55,7 +55,6 @@ def run(path: str) -> dict[str, Any]:
         results.append(
             {
                 "video_id": pick.video_id,
-                "title": pick.title,
                 "confidence": pick.confidence,
                 "reason": pick.reason,
                 "relevant": relevant,

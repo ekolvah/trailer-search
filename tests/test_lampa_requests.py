@@ -49,7 +49,7 @@ def test_items_of_every_page_load(langfuse: Any) -> None:
         ],
     )
     loaded = load_lampa_requests(os.environ, get)
-    assert [r.item_id for r in loaded] == ["a", "b", "c"]
+    assert [r.link.rsplit("/", 1)[-1] for r in loaded] == ["a", "b", "c"]
     assert [r.case.labelled for r in loaded] == [True, False, True]
     assert (loaded[0].case.correct, loaded[0].case.trap) == (["ours"], ["alien"])
     assert loaded[2].case.correct is None

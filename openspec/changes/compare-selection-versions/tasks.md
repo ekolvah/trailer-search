@@ -33,7 +33,7 @@
 - [x] 5.1 Design 8: add `.github/workflows/trailer-compare.yml` — `pull_request` types `opened, synchronize, reopened, labeled, unlabeled`, `permissions: contents: read`, job `trailer-compare`; checkout with `fetch-depth: 2` and `persist-credentials: false`; the two Langfuse secrets only in the comparison step's `env`; `--golden-only` with a `::warning::` for a fork or `github.actor` `dependabot[bot]`; with the label only exit status 3 becomes a `::warning::`
 - [x] 5.2 Create the label: `gh label create regression-accepted --description "Accepted trailer-compare regression; set by the owner only"`
 - [x] 5.3 Commit the group with its ticks
-- [ ] 5.4 Ask the person to create an API key in the Langfuse project settings with Permissions: Viewer, not the default Full access, and to save it as the repository secrets `LANGFUSE_PUBLIC_KEY` and `LANGFUSE_SECRET_KEY`; the agent never sees the values. Wait for the answer before group 7
+- [ ] 5.4 Ask the person to create an API key in the Langfuse project settings with Permissions: Viewer, not the default Full access, and to save its two halves as the repository secrets that the workflow of 5.1 reads; the agent never sees the values. Wait for the answer before group 7
 - [x] 5.5 Check in the Langfuse documentation or with its support whether the Hobby access window hides dataset items older than 30 days, and record the answer in design 6. When it does or stays unknown, tell the person and keep the local copy
 
 ## 6. Verify

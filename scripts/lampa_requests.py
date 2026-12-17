@@ -35,7 +35,6 @@ class LampaSetError(GoldenSetError):
 
 @dataclass(frozen=True)
 class LampaRequest:
-    item_id: str
     link: str
     # Golden-set entry the case was parsed from, for the versions' processes.
     raw: dict[str, Any]
@@ -107,7 +106,7 @@ def _parse_item(item: dict[str, Any], project_url: str) -> LampaRequest:
         link = f"{project_url}/datasets/{item['datasetId']}/items/{item_id}"
     except Exception as exc:
         raise LampaSetError(f"item {item_id}: {describe_error(exc)}") from None
-    return LampaRequest(item_id=item_id, link=link, raw=raw, case=case)
+    return LampaRequest(link=link, raw=raw, case=case)
 
 
 def load_lampa_requests(env: Mapping[str, str], get: HttpGet) -> list[LampaRequest]:

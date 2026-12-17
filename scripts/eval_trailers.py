@@ -257,10 +257,9 @@ def _parse_case(raw: Any, where: str, *, allow_unlabelled: bool = False) -> Gold
         raise GoldenSetError(
             f"{where}: case must be an object, got {type(raw).__name__}"
         )
-    labelled = "correct" in raw
-    if not (labelled or allow_unlabelled):
-        raise GoldenSetError(f"{where}: missing required field 'correct'")
     _require(raw, ("film", "candidates"), where)
+    if not allow_unlabelled:
+        _require(raw, ("correct",), where)
     candidates = _parse_candidates(raw["candidates"], where)
     pool_ids = {c.video_id for c in candidates}
     valid_ids = pool_ids | _parse_tmdb_keys(raw.get("tmdb_videos", []), where)
@@ -271,7 +270,7 @@ def _parse_case(raw: Any, where: str, *, allow_unlabelled: bool = False) -> Gold
         candidates=candidates,
         note=raw.get("note", ""),
         trap=_parse_trap(raw.get("trap", []), pool_ids, correct, where),
-        labelled=labelled,
+        labelled="correct" in raw,
     )
 
 

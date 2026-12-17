@@ -42,7 +42,7 @@ def _request(correct: list[str] | None = None, *, labelled: bool = True) -> Requ
 
 
 def _selected(pick: str, relevant: str) -> Selection:
-    return Selection(pick, f"title {pick}", 0.75, f"reason {pick}", frozenset(relevant))
+    return Selection(pick, 0.75, f"reason {pick}", frozenset(relevant))
 
 
 def _report(request: Request, base: Selection, head: Selection) -> tuple[str, int]:

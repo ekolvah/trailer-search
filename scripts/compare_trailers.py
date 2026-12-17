@@ -68,7 +68,6 @@ class Selection:
     """What one version made of one request."""
 
     video_id: str | None
-    title: str | None
     confidence: float
     reason: str
     relevant: frozenset[str]
@@ -91,85 +90,70 @@ class Version:
 # ── comparison ────────────────────────────────────────────────────────────────
 
 
-@dataclass(frozen=True)
-class Difference:
-    """Report lines of one request, per section; an empty list keeps it out."""
-
-    regressions: list[str]
-    improvements: list[str]
-    needs_label: list[str]
-    changed: list[str]
-    lost: list[str]
-    gained: list[str]
-
-
-_SECTIONS = (
-    ("Regressions", "regressions"),
-    ("Improvements", "improvements"),
-    ("Needs a label", "needs_label"),
-    ("Changed picks", "changed"),
-    ("Lost candidates", "lost"),
-    ("Gained candidates", "gained"),
-)
+# Report sections in display order, each with the lines of one request.
+Difference = dict[str, list[str]]
 
 
 def _pick_change(request: Request, base: Selection, head: Selection) -> list[str]:
     if base.video_id == head.video_id:
         return []
+    was, now = (
+        "no pick" if s.video_id is None else request.candidate(s.video_id)
+        for s in (base, head)
+    )
     if request.private:
-        was, now = (
-            "no pick" if s.video_id is None else request.candidate(s.video_id)
-            for s in (base, head)
-        )
         return [f"{was} → {now}"]
     return [
-        f"{side}: "
-        + ("no pick" if s.video_id is None else f"`{s.video_id}` {s.title}")
-        + f", confidence {s.confidence}, {s.reason}"
-        for side, s in (("base", base), ("head", head))
+        f"base: {was}, confidence {base.confidence}, {base.reason}",
+        f"head: {now}, confidence {head.confidence}, {head.reason}",
     ]
 
 
 def _verdict(
-    request: Request, base: Selection, head: Selection
+    request: Request,
+    picks: tuple[str | None, str | None],
+    lost: list[str],
+    gained: list[str],
 ) -> tuple[list[str], list[str]]:
     """Regressions and improvements of a labelled request."""
     case = request.case
     worse: list[str] = []
     better: list[str] = []
-    was, now = (classify(case.correct, s.video_id) for s in (base, head))
+    was, now = (classify(case.correct, video_id) for video_id in picks)
     if score([was]) != score([now]):
         (worse if score([now]) < score([was]) else better).append(f"{was} → {now}")
     for kind, ids, on_lost, on_gained in (
         ("accepted", _accept_set(case.correct), worse, better),
         ("trap", set(case.trap), better, worse),
     ):
-        for cand in case.candidates:
-            if cand.video_id not in ids:
-                continue
-            text = request.candidate(cand.video_id)
-            if cand.video_id in base.relevant - head.relevant:
-                on_lost.append(f"{kind} candidate no longer relevant: {text}")
-            if cand.video_id in head.relevant - base.relevant:
-                on_gained.append(f"{kind} candidate became relevant: {text}")
+        for moved, change, out in (
+            (lost, "no longer relevant", on_lost),
+            (gained, "became relevant", on_gained),
+        ):
+            out += [
+                f"{kind} candidate {change}: {request.candidate(v)}"
+                for v in moved
+                if v in ids
+            ]
     return worse, better
 
 
 def compare_request(request: Request, base: Selection, head: Selection) -> Difference:
     labelled = request.case.labelled
     changed = _pick_change(request, base, head)
-    worse, better = _verdict(request, base, head) if labelled else ([], [])
     pool = [c.video_id for c in request.case.candidates]
-    lost = base.relevant - head.relevant
-    gained = head.relevant - base.relevant
-    return Difference(
-        regressions=worse,
-        improvements=better,
-        needs_label=["the pick changed"] if changed and not labelled else [],
-        changed=changed,
-        lost=[request.candidate(v) for v in pool if v in lost],
-        gained=[request.candidate(v) for v in pool if v in gained],
-    )
+    lost = [v for v in pool if v in base.relevant - head.relevant]
+    gained = [v for v in pool if v in head.relevant - base.relevant]
+    picks = (base.video_id, head.video_id)
+    worse, better = _verdict(request, picks, lost, gained) if labelled else ([], [])
+    return {
+        "Regressions": worse,
+        "Improvements": better,
+        "Needs a label": ["the pick changed"] if changed and not labelled else [],
+        "Changed picks": changed,
+        "Lost candidates": [request.candidate(v) for v in lost],
+        "Gained candidates": [request.candidate(v) for v in gained],
+    }
 
 
 def _compare_set(compared: ComparedSet) -> list[tuple[Request, Difference]]:
@@ -201,36 +185,37 @@ def build_report(
     if golden_only:
         lines.append("- Lampa requests were not checked (`--golden-only`)")
     differences = [pair for compared in sets for pair in _compare_set(compared)]
-    listed = False
-    for title, field in _SECTIONS:
-        entries = [(r, getattr(d, field)) for r, d in differences if getattr(d, field)]
-        if not entries:
-            continue
-        listed = True
-        lines += ["", f"## {title} ({len(entries)})", ""]
-        for request, details in entries:
-            lines.append(f"- {request.label}")
-            lines += [f"  - {detail}" for detail in details]
-    if not listed:
+    sections: dict[str, list[tuple[str, list[str]]]] = {}
+    for request, difference in differences:
+        for title, details in difference.items():
+            entries = sections.setdefault(title, [])
+            if details:
+                entries.append((request.label, details))
+    for title, entries in sections.items():
+        if entries:
+            lines += ["", f"## {title} ({len(entries)})", ""]
+        for label, details in entries:
+            lines += [f"- {label}", *(f"  - {detail}" for detail in details)]
+    if not any(sections.values()):
         lines += ["", "No differences"]
-    failed = any(d.regressions or d.needs_label for _, d in differences)
+    failed = sections.get("Regressions") or sections.get("Needs a label")
     return "\n".join(lines), 3 if failed else 0
 
 
 # ── running the versions ──────────────────────────────────────────────────────
 
 
-def _git(*args: str) -> subprocess.CompletedProcess[bytes]:
-    return subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=False)
+def _git(failure: str, *args: str) -> bytes:
+    done = subprocess.run(["git", *args], cwd=ROOT, capture_output=True, check=False)
+    if done.returncode:
+        stderr = done.stderr.decode(errors="replace").strip()
+        raise ComparisonError(f"{failure}: {stderr}")
+    return done.stdout
 
 
 def _resolve(ref: str) -> str:
-    done = _git("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}")
-    if done.returncode:
-        raise ComparisonError(
-            f"cannot resolve ref {ref!r}: {done.stderr.decode(errors='replace').strip()}"
-        )
-    return done.stdout.decode().strip()
+    args = ("rev-parse", "--verify", "--end-of-options", f"{ref}^{{commit}}")
+    return _git(f"cannot resolve ref {ref!r}", *args).decode().strip()
 
 
 def _version(ref: str | None, target: Path) -> Version:
@@ -239,12 +224,9 @@ def _version(ref: str | None, target: Path) -> Version:
         return Version(f"working tree (at {_resolve('HEAD')[:7]})", SRC)
     sha = _resolve(ref)
     name = f"{ref} ({sha[:7]})"
-    done = _git("archive", "--format=tar", sha, "src/trailer_search")
-    if done.returncode:
-        raise ComparisonError(
-            f"cannot read version {name}: {done.stderr.decode(errors='replace').strip()}"
-        )
-    with tarfile.open(fileobj=BytesIO(done.stdout)) as archive:
+    args = ("archive", "--format=tar", sha, "src/trailer_search")
+    packed = _git(f"cannot read version {name}", *args)
+    with tarfile.open(fileobj=BytesIO(packed)) as archive:
         archive.extractall(target, filter="data")
     return Version(name, target / "src")
 
