@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.2](https://github.com/ekolvah/trailer-search/compare/v0.3.1...v0.3.2) (2026-12-17)
+
+
+### Bug Fixes
+
+* russian-search-metadata ([#41](https://github.com/ekolvah/trailer-search/issues/41)) ([a63009a](https://github.com/ekolvah/trailer-search/commit/a63009a2a552c54eb88b9cafc83f08874826c33a))
+* series-rejects-film-marker ([#35](https://github.com/ekolvah/trailer-search/issues/35)) ([af75355](https://github.com/ekolvah/trailer-search/commit/af75355e7de82c8c25eb5c9aa69c4bbfa2d9f694))
+
 ## [0.3.1](https://github.com/ekolvah/trailer-search/compare/v0.3.0...v0.3.1) (2026-12-08)
 
 
