@@ -23,12 +23,12 @@
 ## 4. Verify
 
 - [x] 4.1 Run `/simplify` without an argument and commit its edits
-- [ ] 4.2 Run `openspec validate --strict --all`
-- [ ] 4.3 Run the `test` command of `.github/agent-process-quality.json`
+- [x] 4.2 Run `openspec validate --strict --all`
+- [x] 4.3 Run the `test` command of `.github/agent-process-quality.json`
 
 ## 5. Deliver
 
-- [ ] 5.1 Run `agent-process archive_change judge-changed-picks`, open the PR `fix: judge-changed-picks` with a report naming issue 44 as a plain reference, the scenario map and the principles touched, run `gh pr merge <PR> --auto --squash`, then `agent-process wait_for_pr <PR>` and the review rounds of the skill
+- [x] 5.1 Run `agent-process archive_change judge-changed-picks`, open the PR `fix: judge-changed-picks` with a report naming issue 44 as a plain reference, the scenario map and the principles touched, run `gh pr merge <PR> --auto --squash`, then `agent-process wait_for_pr <PR>` and the review rounds of the skill
 
 ## Scenario → test map
 
