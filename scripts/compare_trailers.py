@@ -142,35 +142,34 @@ def _verdict(
 
 def _seen_verdict(
     seen: frozenset[str], picks: tuple[str | None, str | None]
-) -> Difference:
-    """Verdict of an unlabelled request whose pick changed, by its seen videos."""
+) -> tuple[list[str], list[str], list[str]]:
+    """Regressions, improvements and need of a label of an unlabelled request."""
     was, now = (
         "no pick" if v is None else "seen" if v in seen else "unseen" for v in picks
     )
     change = [f"{was} → {now}"]
     if was == "seen" and now != "seen":
-        return (
-            {"Regressions": change} if now == "no pick" else {"Needs a label": change}
-        )
+        return (change, [], []) if now == "no pick" else ([], [], change)
     if now == "seen" and was != "seen":
-        return {"Improvements": change}
-    return {}
+        return [], change, []
+    return [], [], []
 
 
 def compare_request(request: Request, base: Selection, head: Selection) -> Difference:
-    labelled = request.case.labelled
-    changed = _pick_change(request, base, head)
     pool = [c.video_id for c in request.case.candidates]
     lost = [v for v in pool if v in base.relevant - head.relevant]
     gained = [v for v in pool if v in head.relevant - base.relevant]
     picks = (base.video_id, head.video_id)
-    worse, better = _verdict(request, picks, lost, gained) if labelled else ([], [])
-    seen = {} if labelled or not changed else _seen_verdict(request.seen, picks)
+    worse, better, needs_label = (
+        (*_verdict(request, picks, lost, gained), [])
+        if request.case.labelled
+        else _seen_verdict(request.seen, picks)
+    )
     return {
-        "Regressions": worse + seen.get("Regressions", []),
-        "Improvements": better + seen.get("Improvements", []),
-        "Needs a label": seen.get("Needs a label", []),
-        "Changed picks": changed,
+        "Regressions": worse,
+        "Improvements": better,
+        "Needs a label": needs_label,
+        "Changed picks": _pick_change(request, base, head),
         "Lost candidates": [request.candidate(v) for v in lost],
         "Gained candidates": [request.candidate(v) for v in gained],
     }

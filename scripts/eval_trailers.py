@@ -226,9 +226,9 @@ def _parse_correct(raw: Any, valid_ids: set[str], where: str) -> str | list[str]
 
 
 def _parse_pool_ids(
-    raw: Any, pool_ids: set[str], forbid: set[str], where: str, field: str
+    raw: Any, pool_ids: set[str], accept: set[str], where: str, field: str
 ) -> list[str]:
-    """Ids of `field` must be in the candidate pool and outside `forbid`."""
+    """Ids of `field` must be in the candidate pool and outside the accept-set."""
     if not isinstance(raw, list):
         raise GoldenSetError(
             f"{where}: {field!r} must be a list, got {type(raw).__name__}"
@@ -243,7 +243,7 @@ def _parse_pool_ids(
             raise GoldenSetError(
                 f"{where}: {field!r} id {vid!r} not among candidate video_ids"
             )
-        if vid in forbid:
+        if vid in accept:
             raise GoldenSetError(
                 f"{where}: {field!r} id {vid!r} is also in the accept-set"
             )
