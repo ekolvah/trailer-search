@@ -8,3 +8,4 @@ pr,change,task_id,start,merged_at,hours,agent_hours,lines,plan_rounds,code_round
 38,compare-selection-versions,issue-36,2026-12-16T05:26:55Z,2026-12-17T08:58:12Z,27.52,1.43,1912,7,2,44.2578,356,17,6,18,
 35,series-rejects-film-marker,issue-29,2026-12-12T06:34:02Z,2026-12-17T10:40:56Z,124.11,0.52,1125,2,4,16.1324,218,5,3,3,
 41,russian-search-metadata,issue-37,2026-12-17T11:35:34Z,2026-12-17T12:44:06Z,1.14,0.27,256,1,1,7.2351,80,0,1,1,
+45,judge-changed-picks,issue-44,2026-12-17T18:58:03Z,2026-12-18T06:34:51Z,11.61,0.69,550,2,1,19.0439,219,4,2,4,
