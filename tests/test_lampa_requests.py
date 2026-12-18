@@ -60,6 +60,24 @@ def test_items_of_every_page_load(langfuse: Any) -> None:
 
 
 @pytest.mark.parametrize(
+    ("answer", "labelled", "seen"),
+    [
+        ({"seen": ["ours", "alien"]}, False, {"ours", "alien"}),
+        ({"seen": []}, False, set()),
+        ({"correct": ["ours"], "seen": ["ours"]}, True, {"ours"}),
+    ],
+)
+def test_seen_videos_load(
+    langfuse: Any, answer: dict[str, Any], labelled: bool, seen: set[str]
+) -> None:
+    get = langfuse([_item("a", expectedOutput=answer)])
+    [loaded] = load_lampa_requests(os.environ, get)
+    assert loaded.case.labelled is labelled
+    assert loaded.seen == seen
+    assert "seen" not in loaded.raw
+
+
+@pytest.mark.parametrize(
     "answer",
     [
         {"correct": "typo"},
@@ -69,6 +87,9 @@ def test_items_of_every_page_load(langfuse: Any) -> None:
         {"trap": ["alien"]},
         {},
         "ours",
+        {"seen": "ours"},
+        {"seen": [1]},
+        {"seen": ["typo"]},
     ],
 )
 def test_answer_outside_pool_rejected(langfuse: Any, answer: Any) -> None:

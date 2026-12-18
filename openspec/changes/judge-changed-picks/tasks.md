@@ -4,9 +4,9 @@
 
 ## 1. RED
 
-- [ ] 1.1 Write the new tests of the map in `tests/test_compare_trailers.py` and `tests/test_lampa_requests.py`; films and ids are synthetic. `_request` gains a `seen` argument and `_selected` takes `pick: str | None`. `test_unlabelled_change_listed_only` is parametrized over no `seen`, seen → seen and unseen → nothing; `test_seen_video_becomes_pick` over a base pick of nothing and of an unseen video. The existing parametrize of `test_answer_outside_pool_rejected` gains `{"seen": "ours"}`, `{"seen": [1]}` and `{"seen": ["typo"]}`; `test_seen_videos_load` also loads `{"seen": []}` and `{"correct": ["ours"], "seen": ["ours"]}` with `seen` intact
-- [ ] 1.2 Change `test_unlabelled_change_needs_label` into `test_unlabelled_change_listed_only` per the modified scenario
-- [ ] 1.3 Run `agent-process check_red` with the node ids of 1.1 and 1.2 and commit RED with these ticks
+- [x] 1.1 Write the new tests of the map in `tests/test_compare_trailers.py` and `tests/test_lampa_requests.py`; films and ids are synthetic. `_request` gains a `seen` argument and `_selected` takes `pick: str | None`. `test_unlabelled_change_listed_only` is parametrized over no `seen`, seen → seen and unseen → nothing; `test_seen_video_becomes_pick` over a base pick of nothing and of an unseen video. The existing parametrize of `test_answer_outside_pool_rejected` gains `{"seen": "ours"}`, `{"seen": [1]}` and `{"seen": ["typo"]}`; `test_seen_videos_load` also loads `{"seen": []}` and `{"correct": ["ours"], "seen": ["ours"]}` with `seen` intact
+- [x] 1.2 Change `test_unlabelled_change_needs_label` into `test_unlabelled_change_listed_only` per the modified scenario
+- [x] 1.3 Run `agent-process check_red` with the node ids of 1.1 and 1.2 and commit RED with these ticks
 
 ## 2. Seen videos
 
