@@ -14,7 +14,12 @@ from urllib.error import HTTPError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
-from scripts.eval_trailers import GoldenCase, GoldenSetError, _parse_case
+from scripts.eval_trailers import (
+    GoldenCase,
+    GoldenSetError,
+    _parse_case,
+    _parse_pool_ids,
+)
 from scripts.selection_worker import describe_error
 
 DATASET = "lampa-requests"
@@ -39,6 +44,8 @@ class LampaRequest:
     # Golden-set entry the case was parsed from, for the versions' processes.
     raw: dict[str, Any]
     case: GoldenCase
+    # Videos watched without a complaint; not exhaustive.
+    seen: frozenset[str]
 
 
 def http_get(url: str, headers: Mapping[str, str]) -> bytes:
@@ -80,33 +87,39 @@ def _read_items(
     return items
 
 
-def _raw_case(item: dict[str, Any]) -> dict[str, Any]:
+def _raw_case(item: dict[str, Any]) -> tuple[dict[str, Any], Any]:
+    """Golden-set entry of the item and its unchecked `seen`, which the entry leaves out."""
     raw = {key: item["input"][key] for key in ("film", "candidates")}
     answer = item["expectedOutput"]
     if answer is None:
-        return raw
-    if (
-        not isinstance(answer, dict)
-        or "correct" not in answer
-        or not answer.keys() <= {"correct", "trap"}
+        return raw, []
+    if not isinstance(answer, dict) or not (
+        answer.keys() == {"seen"}
+        or ("correct" in answer and answer.keys() <= {"correct", "trap", "seen"})
     ):
-        raise GoldenSetError("'expectedOutput' must be null or {correct, trap?}")
+        raise GoldenSetError(
+            "'expectedOutput' must be null, {seen} or {correct, trap?, seen?}"
+        )
+    answer = dict(answer)
+    seen = answer.pop("seen", [])
     raw.update(answer)
     # Only a list is checked against the pool, so a mistyped single id would pass.
-    if isinstance(raw["correct"], str):
+    if isinstance(raw.get("correct"), str):
         raw["correct"] = [raw["correct"]]
-    return raw
+    return raw, seen
 
 
 def _parse_item(item: dict[str, Any], project_url: str) -> LampaRequest:
     item_id = item["id"]
     try:
-        raw = _raw_case(item)
+        raw, seen_raw = _raw_case(item)
         case = _parse_case(raw, item_id, allow_unlabelled=True)
+        pool = {c.video_id for c in case.candidates}
+        seen = frozenset(_parse_pool_ids(seen_raw, pool, set(), item_id, "seen"))
         link = f"{project_url}/datasets/{item['datasetId']}/items/{item_id}"
     except Exception as exc:
         raise LampaSetError(f"item {item_id}: {describe_error(exc)}") from None
-    return LampaRequest(link=link, raw=raw, case=case)
+    return LampaRequest(link=link, raw=raw, case=case, seen=seen)
 
 
 def load_lampa_requests(env: Mapping[str, str], get: HttpGet) -> list[LampaRequest]:

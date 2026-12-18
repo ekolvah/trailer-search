@@ -279,10 +279,12 @@ def test_lampa_report_has_no_content(
         ' if c.video_id != "zetavid0"]\n'
         "    return HeuristicStrategy().pick(profile, pool)\n"
     )
-    assert main(BASE, get=langfuse([_lampa_item()])) == 3
+    item = {**_lampa_item(), "expectedOutput": {"seen": ["zetavid0"]}}
+    assert main(BASE, get=langfuse([item])) == 3
     captured = capsys.readouterr()
     link = "https://cloud.langfuse.com/project/proj/datasets/ds/items/item-1"
-    assert link in _section(captured.out, "Needs a label")
+    needs_label = _section(captured.out, "Needs a label")
+    assert link in needs_label and "seen → unseen" in needs_label
     changed = _section(captured.out, "Changed picks")
     assert link in changed and "№0 → №1" in changed
     lost = _section(captured.out, "Lost candidates")

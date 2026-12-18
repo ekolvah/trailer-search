@@ -55,6 +55,8 @@ class Request:
     label: str
     case: GoldenCase
     private: bool = False
+    # Videos watched without a complaint; they judge an unlabelled request.
+    seen: frozenset[str] = frozenset()
 
     def candidate(self, video_id: str) -> str:
         for index, cand in enumerate(self.case.candidates):
@@ -138,6 +140,23 @@ def _verdict(
     return worse, better
 
 
+def _seen_verdict(
+    seen: frozenset[str], picks: tuple[str | None, str | None]
+) -> Difference:
+    """Verdict of an unlabelled request whose pick changed, by its seen videos."""
+    was, now = (
+        "no pick" if v is None else "seen" if v in seen else "unseen" for v in picks
+    )
+    change = [f"{was} → {now}"]
+    if was == "seen" and now != "seen":
+        return (
+            {"Regressions": change} if now == "no pick" else {"Needs a label": change}
+        )
+    if now == "seen" and was != "seen":
+        return {"Improvements": change}
+    return {}
+
+
 def compare_request(request: Request, base: Selection, head: Selection) -> Difference:
     labelled = request.case.labelled
     changed = _pick_change(request, base, head)
@@ -146,10 +165,11 @@ def compare_request(request: Request, base: Selection, head: Selection) -> Diffe
     gained = [v for v in pool if v in head.relevant - base.relevant]
     picks = (base.video_id, head.video_id)
     worse, better = _verdict(request, picks, lost, gained) if labelled else ([], [])
+    seen = {} if labelled or not changed else _seen_verdict(request.seen, picks)
     return {
-        "Regressions": worse,
-        "Improvements": better,
-        "Needs a label": ["the pick changed"] if changed and not labelled else [],
+        "Regressions": worse + seen.get("Regressions", []),
+        "Improvements": better + seen.get("Improvements", []),
+        "Needs a label": seen.get("Needs a label", []),
         "Changed picks": changed,
         "Lost candidates": [request.candidate(v) for v in lost],
         "Gained candidates": [request.candidate(v) for v in gained],
@@ -280,7 +300,7 @@ def _lampa_requests(get: HttpGet, path: Path) -> list[Request]:
     except Exception as exc:
         raise ComparisonError(f"Lampa set: {describe_error(exc)}") from None
     path.write_text(json.dumps([r.raw for r in loaded]), encoding="utf-8")
-    return [Request(r.link, r.case, private=True) for r in loaded]
+    return [Request(r.link, r.case, private=True, seen=r.seen) for r in loaded]
 
 
 def _compare(

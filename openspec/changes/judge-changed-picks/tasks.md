@@ -10,9 +10,9 @@
 
 ## 2. Seen videos
 
-- [ ] 2.1 Design 1: generalise `eval_trailers._parse_trap` over the field name and a `forbid` id set; `trap` passes its accept-set, `seen` an empty set, so `trap` behaves as before. `lampa_requests._raw_case` accepts `{seen}` and `{correct, trap?, seen?}`, takes `seen` out before `raw.update`, checks it with that function against the `video_id`s of the item's `input.candidates`, and returns it on `LampaRequest.seen`; `compare_trailers.Request` gains `seen: frozenset[str]`. Verify: `python -m pytest tests/test_lampa_requests.py tests/test_eval_trailers.py`
-- [ ] 2.2 Design 2–3: in `compare_request`, an unlabelled request's changed pick gets its verdict from whether the base and head picks are in `seen`; a labelled request ignores `seen`. Verify: `python -m pytest tests/test_compare_trailers.py`
-- [ ] 2.3 Commit with the ticks of this group
+- [x] 2.1 Design 1: generalise `eval_trailers._parse_trap` over the field name and a `forbid` id set; `trap` passes its accept-set, `seen` an empty set, so `trap` behaves as before. `lampa_requests._raw_case` accepts `{seen}` and `{correct, trap?, seen?}`, takes `seen` out before `raw.update`, checks it with that function against the `video_id`s of the item's `input.candidates`, and returns it on `LampaRequest.seen`; `compare_trailers.Request` gains `seen: frozenset[str]`. Verify: `python -m pytest tests/test_lampa_requests.py tests/test_eval_trailers.py`
+- [x] 2.2 Design 2–3: in `compare_request`, an unlabelled request's changed pick gets its verdict from whether the base and head picks are in `seen`; a labelled request ignores `seen`. Verify: `python -m pytest tests/test_compare_trailers.py`
+- [x] 2.3 Commit with the ticks of this group
 
 ## 3. Dataset schema and docs
 
