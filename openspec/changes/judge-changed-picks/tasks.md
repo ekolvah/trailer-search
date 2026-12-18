@@ -16,9 +16,9 @@
 
 ## 3. Dataset schema and docs
 
-- [ ] 3.1 Design 5: show the person the new `expectedOutputSchema` of `lampa-requests` and, on their yes, set it through the Langfuse MCP. Read the dataset back and record in design 5 that the schema holds `seen`
-- [ ] 3.2 `README.md`, section "Comparing two versions of the selection": the `seen` field, who writes it, and the verdict table of design 3
-- [ ] 3.3 Commit with the ticks of this group
+- [x] 3.1 Design 5: show the person the new `expectedOutputSchema` of `lampa-requests` and, on their yes, set it through the Langfuse MCP. Read the dataset back and record in design 5 that the schema holds `seen`
+- [x] 3.2 `README.md`, section "Comparing two versions of the selection": the `seen` field, who writes it, and the verdict table of design 3
+- [x] 3.3 Commit with the ticks of this group
 
 ## 4. Verify
 

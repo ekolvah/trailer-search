@@ -52,6 +52,19 @@ private Langfuse dataset `lampa-requests`. The second needs `LANGFUSE_PUBLIC_KEY
 the project id, which GitHub would then mask in the report's links) and, outside the EU cloud,
 `LANGFUSE_BASE_URL`; `--golden-only` skips it.
 
+A Lampa request is judged by the owner's `correct` and `trap` when it has them. Otherwise
+its `seen` field decides: the videos watched without a complaint, written by the trailer
+service of `ekolvah/lampa-mediacenter` (this repository only reads it). `seen` is not
+exhaustive: a video outside it is unknown, not wrong. A changed pick of a request without
+`correct` gets this verdict:
+
+| Base pick | Head pick | Verdict |
+|---|---|---|
+| seen | none | regression |
+| seen | not seen | needs a label |
+| none or not seen | seen | improvement |
+| anything else | | listed only |
+
 - **A request needs a label**: open its link from the report in Langfuse, set
   `expectedOutput` to `{"correct": ["<video id>", ...]}`, or to `{"correct": null}` when no
   candidate is a trailer of the film, and re-run the check.
