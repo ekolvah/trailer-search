@@ -225,28 +225,27 @@ def _parse_correct(raw: Any, valid_ids: set[str], where: str) -> str | list[str]
     )
 
 
-def _parse_trap(
-    raw: Any, pool_ids: set[str], correct: str | list[str] | None, where: str
+def _parse_pool_ids(
+    raw: Any, pool_ids: set[str], accept: set[str], where: str, field: str
 ) -> list[str]:
-    """Trap ids must be in the candidate pool and outside the accept set."""
+    """Ids of `field` must be in the candidate pool and outside the accept-set."""
     if not isinstance(raw, list):
         raise GoldenSetError(
-            f"{where}: 'trap' must be a list, got {type(raw).__name__}"
+            f"{where}: {field!r} must be a list, got {type(raw).__name__}"
         )
-    accept = _accept_set(correct)
     out: list[str] = []
     for j, vid in enumerate(raw):
         if not isinstance(vid, str):
             raise GoldenSetError(
-                f"{where}: 'trap'[{j}] must be str, got {type(vid).__name__}"
+                f"{where}: {field!r}[{j}] must be str, got {type(vid).__name__}"
             )
         if vid not in pool_ids:
             raise GoldenSetError(
-                f"{where}: 'trap' id {vid!r} not among candidate video_ids"
+                f"{where}: {field!r} id {vid!r} not among candidate video_ids"
             )
         if vid in accept:
             raise GoldenSetError(
-                f"{where}: 'trap' id {vid!r} is also in the accept-set"
+                f"{where}: {field!r} id {vid!r} is also in the accept-set"
             )
         out.append(vid)
     return out
@@ -269,7 +268,9 @@ def _parse_case(raw: Any, where: str, *, allow_unlabelled: bool = False) -> Gold
         correct=correct,
         candidates=candidates,
         note=raw.get("note", ""),
-        trap=_parse_trap(raw.get("trap", []), pool_ids, correct, where),
+        trap=_parse_pool_ids(
+            raw.get("trap", []), pool_ids, _accept_set(correct), where, "trap"
+        ),
         labelled="correct" in raw,
     )
 

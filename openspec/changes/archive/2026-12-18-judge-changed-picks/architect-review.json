@@ -1,0 +1,41 @@
+{
+  "verdict": "approve",
+  "round": 2,
+  "reviewer": "architect-reviewer",
+  "reasoning": "All three round-1 findings are closed. `seen` reuses the trap check with an empty forbid set, so a watched correct video loads, and a test covers it. The Langfuse schema claim now records a dated `getDataset` read and the docs page. Every spec clause has a test, and the plan adds no script or guard without a design decision.",
+  "classes": {
+    "simpler": {
+      "evidence": "Design 1 rejects writing watched videos into `correct`, because `correct` is exhaustive. Design 3 rejects `classify`/`score`, because they would count unknown → nothing as an improvement. The rule (are the base and head picks in `seen`?) is the smallest one that satisfies the scenarios Seen pick lost, Seen pick replaced by an unseen one and Seen video becomes the pick. Generalising `_parse_trap` (task 2.1) avoids a second copy of the type and pool check.",
+      "result": "ok"
+    },
+    "map": {
+      "evidence": "Each of the 16 scenarios in specs/trailer-eval/spec.md has a row in the tasks.md map. The existing tests named there are present: tests/test_compare_trailers.py:83-133, tests/test_lampa_requests.py `test_answer_outside_pool_rejected` (parametrize at :62), and tests/test_eval_trailers.py. `test_unlabelled_change_needs_label` (:121) is rewritten by task 1.2. The modified Unlabelled-change scenario (both picks seen, or neither) is covered by the parametrization in 1.1: no `seen`, seen → seen, and unseen → nothing.",
+      "result": "ok"
+    },
+    "red": {
+      "evidence": "Tasks 1.1–1.3 write the new tests and the rewritten one, then run `agent-process check_red` on their node ids before the RED commit. Today `_raw_case` rejects any key other than `correct`/`trap` (scripts/lampa_requests.py:89-95), and `compare_request` sends every unlabelled pick change to Needs a label (scripts/compare_trailers.py:141). So the loader and verdict tests fail on the current code. `test_label_overrides_seen` fails at RED only through the new `_request(seen=...)` argument and acts as a guard after GREEN, which is acceptable for an override scenario.",
+      "result": "ok"
+    },
+    "platform": {
+      "evidence": "Round-1 finding answered. Design 5 records the current `expectedOutputSchema` as read through Langfuse MCP `getDataset` on 2026-12-18: an anyOf of null and an object with `required: [correct]` and `additionalProperties: false`. It also cites https://langfuse.com/docs/evaluation/experiments/datasets, which says items are validated on creation, update and CSV import. Re-validation of existing items is marked as undocumented, and the design avoids depending on it because the new schema is a superset. Task 3.1 reads the schema back after the edit.",
+      "result": "ok"
+    },
+    "replaced": {
+      "evidence": "Round-1 finding answered. Task 2.1 adds a `forbid` parameter to `_parse_trap`: `trap` passes its accept-set, so the guard at scripts/eval_trailers.py:247 stays for traps, and `seen` passes an empty set. Design 1 explains why `{correct:[x], seen:[x]}` must load, and task 1.1 tests it. The dropped guard (every unlabelled pick change asking for a label) is listed with its cost in Design 3 Risk and the proposal's BREAKING line. Removing `seen` before `raw.update` (task 2.1, Design 1) keeps `lampa.json` unchanged for the version runs.",
+      "result": "ok"
+    },
+    "catcher": {
+      "evidence": "A writer error (wrong `seen` type or an id outside the pool) is caught first by the Langfuse schema on write (Design 5). If it gets past that, `_parse_item` wraps it as LampaSetError, so the compare command fails loudly in CI (Design 4; the test asserts the item id and no item text through `describe_error`). A wrong pick on a request with no `seen` is caught only by the viewer's complaint button. Design 3 Risk names this as the owner's accepted cost, and the report still lists every changed pick (Risks).",
+      "result": "ok"
+    },
+    "length": {
+      "evidence": "Comparison verdict, new unlabelled sentence (~55 words), clause by clause: seen → nothing is a regression (`test_seen_pick_lost`); seen → unseen needs a label (`test_seen_to_unseen_needs_label`); unseen/nothing → seen is an improvement (`test_seen_video_becomes_pick`, both base cases); any other change is only listed (`test_unlabelled_change_listed_only`, 3 cases). Lampa request set, edited sentences (~50 words): `correct` with optional `trap` and `seen`, and `seen` alone (`test_seen_videos_load` with `{seen}` and `{correct, seen}`); possibly empty (`{seen: []}`); list of strings and within the pool (`{seen:\"ours\"}`, `[1]`, `[\"typo\"]`). 'Not exhaustive' is asserted through the listed-only verdict. Answer 3 is confirmed: the Lampa-only sentence was dropped, and the remaining 'Unlabelled requests ... only in the Lampa set' is base-spec text (openspec/specs/trailer-eval/spec.md:168).",
+      "result": "ok"
+    },
+    "bespoke": {
+      "evidence": "The `## Standard approach` section cites Hu, Koren and Volinsky (2008) on implicit feedback: implicit feedback has no negative signal and its positive signal has varying confidence. Design follows it: an unseen video counts as unknown, not wrong (Decision 1), and confidence is filtered by the writer's watch threshold (Decision 4). The plan adds no new script, gate or check. The only new validation reuses the existing trap check.",
+      "result": "ok"
+    }
+  },
+  "scenario_coverage": []
+}

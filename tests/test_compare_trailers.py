@@ -29,7 +29,9 @@ MARKERS = ("ZETAFILM", "ZETAORIG", "zetavid", "ZETATITLE", "ZETACHAN", "ZETADESC
 # ── in-memory versions ────────────────────────────────────────────────────────
 
 
-def _request(correct: list[str] | None = None, *, labelled: bool = True) -> Request:
+def _request(
+    correct: list[str] | None = None, *, labelled: bool = True, seen: str = ""
+) -> Request:
     case = GoldenCase(
         film=FilmProfile("Гнев", "Man on Fire", 2026),
         correct=correct,
@@ -38,10 +40,10 @@ def _request(correct: list[str] | None = None, *, labelled: bool = True) -> Requ
         trap=["t"],
         labelled=labelled,
     )
-    return Request(label="Гнев (2026)", case=case)
+    return Request(label="Гнев (2026)", case=case, seen=frozenset(seen))
 
 
-def _selected(pick: str, relevant: str) -> Selection:
+def _selected(pick: str | None, relevant: str) -> Selection:
     return Selection(pick, 0.75, f"reason {pick}", frozenset(relevant))
 
 
@@ -118,13 +120,56 @@ def test_regression_and_improvement_in_both_lists() -> None:
     assert "`b` title b" in _section(text, "Regressions")
 
 
-def test_unlabelled_change_needs_label() -> None:
+@pytest.mark.parametrize(
+    ("seen", "was", "now"),
+    [("", "a", "b"), ("ab", "a", "b"), ("a", "b", None)],
+    ids=["no-seen", "seen-to-seen", "unseen-to-nothing"],
+)
+def test_unlabelled_change_listed_only(seen: str, was: str, now: str | None) -> None:
     text, code = _report(
-        _request(labelled=False), _selected("a", "ab"), _selected("b", "ab")
+        _request(labelled=False, seen=seen), _selected(was, "ab"), _selected(now, "ab")
+    )
+    assert code == 0
+    assert "Гнев (2026)" in _section(text, "Changed picks")
+    assert not _section(text, "Regressions")
+    assert not _section(text, "Needs a label")
+    assert not _section(text, "Improvements")
+
+
+def test_seen_pick_lost() -> None:
+    text, code = _report(
+        _request(labelled=False, seen="a"), _selected("a", "ab"), _selected(None, "")
+    )
+    assert code == 3
+    assert "Гнев (2026)" in _section(text, "Regressions")
+
+
+def test_seen_to_unseen_needs_label() -> None:
+    text, code = _report(
+        _request(labelled=False, seen="a"), _selected("a", "ab"), _selected("b", "ab")
     )
     assert code == 3
     assert "Гнев (2026)" in _section(text, "Needs a label")
     assert not _section(text, "Regressions")
+
+
+@pytest.mark.parametrize("was", [None, "b"], ids=["from-nothing", "from-unseen"])
+def test_seen_video_becomes_pick(was: str | None) -> None:
+    text, code = _report(
+        _request(labelled=False, seen="a"), _selected(was, "ab"), _selected("a", "ab")
+    )
+    assert code == 0
+    assert "Гнев (2026)" in _section(text, "Improvements")
+    assert not _section(text, "Needs a label")
+
+
+def test_label_overrides_seen() -> None:
+    text, code = _report(
+        _request(["a"], seen="b"), _selected("a", "ab"), _selected("b", "ab")
+    )
+    assert code == 3
+    assert "hit → wrong" in _section(text, "Regressions")
+    assert not _section(text, "Improvements")
 
 
 def test_unlabelled_lost_candidate_exits_zero() -> None:
@@ -234,10 +279,12 @@ def test_lampa_report_has_no_content(
         ' if c.video_id != "zetavid0"]\n'
         "    return HeuristicStrategy().pick(profile, pool)\n"
     )
-    assert main(BASE, get=langfuse([_lampa_item()])) == 3
+    item = {**_lampa_item(), "expectedOutput": {"seen": ["zetavid0"]}}
+    assert main(BASE, get=langfuse([item])) == 3
     captured = capsys.readouterr()
     link = "https://cloud.langfuse.com/project/proj/datasets/ds/items/item-1"
-    assert link in _section(captured.out, "Needs a label")
+    needs_label = _section(captured.out, "Needs a label")
+    assert link in needs_label and "seen → unseen" in needs_label
     changed = _section(captured.out, "Changed picks")
     assert link in changed and "№0 → №1" in changed
     lost = _section(captured.out, "Lost candidates")
