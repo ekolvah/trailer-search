@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.3](https://github.com/ekolvah/trailer-search/compare/v0.3.2...v0.3.3) (2026-12-19)
+
+
+### Bug Fixes
+
+* judge-changed-picks ([#45](https://github.com/ekolvah/trailer-search/issues/45)) ([1051502](https://github.com/ekolvah/trailer-search/commit/1051502053d22e66afd570d630e008d0cf9b340c))
+
 ## [0.3.2](https://github.com/ekolvah/trailer-search/compare/v0.3.1...v0.3.2) (2026-12-17)
 
 
